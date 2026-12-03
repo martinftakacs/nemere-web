@@ -432,4 +432,13 @@ mark.todo { background: #ffe58a; color: #3a2a00; padding: 1px 4px; font-size: .9
 
 /* fejléc közepes szélességen: ne törjön sorba, ne csússzon el */
 .top-right, .top-social, .lang { flex-shrink: 0; }
-@media (max-width: 1360px) and (min-width: 901px) { .top-social { display: none; } }
+/* közepes szélességen a közösségi ikonok maradnak, a telefonszám (a nyitóképen és a Kapcsolatnál is ott van) elrejtve */
+@media (max-width: 1360px) and (min-width: 901px) { .top-call { display: none; } .top-right { gap: 16px; } }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .top { gap: 14px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 13px; letter-spacing: .03em; }
+  .brand img { height: 60px; }
+  .top-social { gap: 0; }
+  .top-social a { width: 26px; }
+}
