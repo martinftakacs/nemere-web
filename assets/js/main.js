@@ -6,32 +6,31 @@
   var lang = 'hu', prices = {};
 
   /* ---------------- Nyelv ---------------- */
+  // A nyelvet az oldal címe dönti el (/ = magyar, /en/, /de/): így a Google mindhárom nyelvet külön látja.
   function pickLang() {
-    var q = (location.search.match(/[?&]lang=(\w\w)/) || [])[1];
-    var saved; try { saved = localStorage.getItem('nemere-lang'); } catch (e) {}
-    var nav = (navigator.language || 'hu').slice(0, 2);
-    return [q, saved, LANGS.indexOf(nav) > -1 ? nav : null, 'hu'].filter(function (l) { return l && I18N[l]; })[0];
+    var l = (document.documentElement.lang || 'hu').slice(0, 2);
+    return I18N[l] ? l : 'hu';
   }
   function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.hu[k] || ''; }
 
-  function applyLang(l) {
+  function applyLang(l, initial) {
     lang = l;
-    try { localStorage.setItem('nemere-lang', l); } catch (e) {}
+    if (!initial) {   // a szövegek már a HTML-ben vannak a megfelelő nyelven
     document.documentElement.lang = l;
     document.title = t('meta_title');
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
-    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+    }
     renderCards();
     var gm = document.getElementById('grpMail');
     if (gm) gm.href = 'mailto:kenese@nemereapartmans.hu?subject=' + encodeURIComponent(t('grp_mail_subject')) + '&body=' + encodeURIComponent(t('grp_mail_body'));
     renderReviews();
     var k = document.getElementById('nemere-kereso');
-    if (k && window.NemereKereso) { k.setAttribute('data-lang', l); window.NemereKereso.mount(k); }
+    if (k) k.setAttribute('data-lang', l);
   }
 
   /* ---------------- Kártyák ---------------- */
-  function photo(a, i, size) { return 'assets/img/' + a.letter.toLowerCase() + '-' + (i < 9 ? '0' : '') + (i + 1) + '-' + size + '.jpg'; }
+  function photo(a, i, size) { return '/assets/img/' + a.letter.toLowerCase() + '-' + (i < 9 ? '0' : '') + (i + 1) + '-' + size + '.webp'; }
 
   function specsHtml(a) {
     return '<dl class="specs">' +
@@ -55,8 +54,10 @@
 
   /* ---------------- Részletek ablak ---------------- */
   var dlg = document.getElementById('aptDlg');
+  var openIdx = -1;
   function openApt(i) {
-    var a = APTS[i];
+    var a = APTS[i]; openIdx = i;
+    if (typeof needPrices === 'function') needPrices();
     var g = document.getElementById('dlgGallery');
     var imgs = '';
     for (var n = 0; n < a.photos; n++) imgs += '<img src="' + photo(a, n, 'l') + '" alt="' + a.name[lang] + ' – ' + (n + 1) + '" loading="' + (n ? 'lazy' : 'eager') + '">';
@@ -90,7 +91,7 @@
       (price ? '<div><dt>' + t('dlg_from') + '</dt><dd>' + price.toLocaleString(lang === 'hu' ? 'hu-HU' : lang === 'de' ? 'de-DE' : 'en-GB') + ' Ft ' + t('per_night') + '</dd></div>' : '');
     document.getElementById('dlgCta').textContent = t('dlg_cta');
     dlg.querySelector('.dlg-close').setAttribute('aria-label', t('dlg_close'));
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
     document.body.style.overflow = 'hidden';
   }
   function updateCount(g, media) {
@@ -112,6 +113,7 @@
         var vals = c.slice(3, 8).map(function (v) { return parseInt(String(v).replace(/\D/g, ''), 10) || 0; }).filter(Boolean);
         if (name && vals.length) prices[name] = Math.min.apply(null, vals);
       });
+      if (dlg.open && openIdx > -1 && !lbIsOpen()) openApt(openIdx);   // ha közben nyitva van az ablak, frissüljön az ár
     }).catch(function () {});
   }
 
@@ -195,6 +197,7 @@
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
   }
+  function lbIsOpen() { return lb.open; }
   function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
   lb.addEventListener('close', function () { if (!dlg.open) document.body.style.overflow = ''; lbImg.removeAttribute('src'); });
   lb.querySelector('.lb-close').onclick = closeLb;
@@ -228,8 +231,8 @@
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') { burger.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); document.body.style.overflow = ''; }
   });
-  document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  document.querySelectorAll('.lang a').forEach(function (a) {   // nyelvváltáskor maradjon ugyanazon a részen
+    a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href') + location.hash; });
   });
 
   /* ---------------- Panoráma: görgetésre jobbról balra ---------------- */
@@ -285,8 +288,25 @@
 
   /* ---------------- Indítás ---------------- */
   document.getElementById('year').textContent = new Date().getFullYear();
-  applyLang(pickLang());
+  applyLang(pickLang(), true);
   onScrollHeader();
-  loadPrices();
-  loadReviews();
+
+  // A Google-ről érkező adatokat (árak, vélemények, foglaltság) csak akkor töltjük be,
+  // amikor a látogató a megfelelő rész közelébe görget – addig a böngésző nem kapcsolódik a Google-höz.
+  function whenNear(el, fn) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+  }
+  var pricesLoaded = false, reviewsLoaded = false, keresoLoaded = false;
+  function needPrices() { if (!pricesLoaded) { pricesLoaded = true; loadPrices(); } }
+  window.addEventListener('scroll', needPrices, { once: true, passive: true });
+  whenNear(document.getElementById('csoportok'), function () { if (!reviewsLoaded) { reviewsLoaded = true; loadReviews(); } });
+  whenNear(document.getElementById('foglalas'), function () {
+    var k = document.getElementById('nemere-kereso');
+    if (!keresoLoaded && k && window.NemereKereso) { keresoLoaded = true; window.NemereKereso.mount(k); }
+  });
 })();

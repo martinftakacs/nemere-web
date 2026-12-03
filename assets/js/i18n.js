@@ -1,7 +1,12 @@
 /* Az oldal szövegei három nyelven. Új nyelv: másold le az "en" blokkot. */
 window.NEMERE_I18N = {
   hu: {
-    meta_title: 'Nemere Apartmanház – Balatonkenese',
+    meta_title: 'Nemere Apartmanház – apartman szállás Balatonkenesén',
+    meta_desc: 'Öt otthonos apartman egész évben Balatonkenese központjában, pár perc sétára a Balatontól. Jacuzzi, szauna, csoportoknak is. Foglalj közvetlenül a legjobb áron!',
+    rev_note: 'Vendégeink valódi értékeléseiből válogatva (Google, Booking.com, Szallas.hu, e-mail); minden vélemény nálunk megszállt vendégtől származik.',
+    book_terms: 'Foglaláskor 20% előleg · lemondás 7 nappal előtte csak az előleg, 7 napon belül 50% · az árak az IFA-t is tartalmazzák ·',
+    book_terms_link: 'Foglalási feltételek (ÁSZF)',
+    lang_note: 'Ez az oldal magyarul',
     nav_apts: 'Apartmanok', nav_house: 'A ház', nav_book: 'Foglalás', nav_area: 'Balatonkenese', nav_contact: 'Kapcsolat',
     hero_kicker: 'Balatonkenese · a Balaton keleti kapuja',
     hero_title: 'Otthonos apartmanok<br><em>egész évben a Balatonnál</em>',
@@ -50,7 +55,12 @@ window.NEMERE_I18N = {
     footer_rights: 'Minden jog fenntartva.'
   },
   en: {
-    meta_title: 'Nemere Apartments – Balatonkenese, Lake Balaton',
+    meta_title: 'Nemere Apartments – holiday apartments in Balatonkenese',
+    meta_desc: 'Five cosy apartments open all year in the centre of Balatonkenese, a few minutes’ walk from Lake Balaton. Jacuzzi, sauna, groups welcome. Book direct for the best price.',
+    rev_note: 'Selected from genuine guest reviews (Google, Booking.com, Szallas.hu, e-mail); every review comes from a guest who stayed with us.',
+    book_terms: '20% deposit on booking · cancel more than 7 days before: deposit only, within 7 days: 50% · prices include tourist tax ·',
+    book_terms_link: 'Booking terms (in Hungarian)',
+    lang_note: 'This page in English',
     nav_apts: 'Apartments', nav_house: 'The house', nav_book: 'Booking', nav_area: 'Balatonkenese', nav_contact: 'Contact',
     hero_kicker: 'Balatonkenese · the eastern gate of Lake Balaton',
     hero_title: 'Cosy apartments<br><em>by Lake Balaton, all year round</em>',
@@ -99,7 +109,12 @@ window.NEMERE_I18N = {
     footer_rights: 'All rights reserved.'
   },
   de: {
-    meta_title: 'Nemere Apartmanhaus – Balatonkenese am Plattensee',
+    meta_title: 'Nemere Apartmanhaus – Ferienwohnungen in Balatonkenese',
+    meta_desc: 'Fünf gemütliche Ferienwohnungen, ganzjährig geöffnet, im Zentrum von Balatonkenese, wenige Gehminuten vom Plattensee. Whirlpool, Sauna, auch für Gruppen. Direkt zum besten Preis buchen.',
+    rev_note: 'Ausgewählt aus echten Gästebewertungen (Google, Booking.com, Szallas.hu, E-Mail); jede Bewertung stammt von einem Gast, der bei uns übernachtet hat.',
+    book_terms: '20 % Anzahlung bei Buchung · Storno mehr als 7 Tage vorher: nur die Anzahlung, innerhalb von 7 Tagen: 50 % · Preise inkl. Kurtaxe ·',
+    book_terms_link: 'Buchungsbedingungen (auf Ungarisch)',
+    lang_note: 'Diese Seite auf Deutsch',
     nav_apts: 'Apartments', nav_house: 'Das Haus', nav_book: 'Buchung', nav_area: 'Balatonkenese', nav_contact: 'Kontakt',
     hero_kicker: 'Balatonkenese · das Osttor des Plattensees',
     hero_title: 'Gemütliche Apartments<br><em>am Balaton, das ganze Jahr</em>',

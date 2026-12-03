@@ -37,3 +37,16 @@ Statikus weboldal (GitHub Pages). Domain: **nemereapartmans.hu** (bekötés foly
 | CNAME | www | martinftakacs.github.io |
 
 A betűtípusok (Bodoni Moda, Jost) SIL Open Font License alatt, licenc: `assets/fonts/`.
+
+
+## Építés (fontos!)
+
+A főoldalt **nem kézzel** szerkesztjük: a forrás a `tools/template.html` (magyar szöveg) és az `assets/js/i18n.js` (HU/EN/DE szövegek).
+Változtatás után futtasd:
+
+    python3 tools/build.py          # tesztüzem (noindex)
+    python3 tools/build.py --live   # éles, indexelhető
+    python3 tools/legal_build.py [--live]   # jogi oldalak
+
+Ez elkészíti az `index.html`, `en/index.html`, `de/index.html`, `sitemap.xml` és `robots.txt` fájlokat.
+A végleges domain a `tools/build.py` elején (`SITE`) van megadva.
