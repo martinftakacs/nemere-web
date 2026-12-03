@@ -77,8 +77,8 @@ h1 em, h2 em { font-style: italic; color: var(--gold-ink); }
 .brand { display: block; line-height: 0; }
 .brand img { height: 72px; width: auto; transition: height .35s; filter: drop-shadow(0 1px 8px rgba(12, 23, 51, .35)); }
 .top.solid .brand img { height: 56px; filter: none; }
-.nav { display: flex; gap: clamp(16px, 2.2vw, 34px); }
-.nav a { text-decoration: none; font-size: 14px; letter-spacing: .06em; padding: 6px 0; border-bottom: 1px solid transparent; }
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); }
+.nav a { white-space: nowrap; text-decoration: none; font-size: 14px; letter-spacing: .06em; padding: 6px 0; border-bottom: 1px solid transparent; }
 .nav a:hover { border-color: var(--gold-2); }
 .top-right { display: flex; align-items: center; gap: 22px; }
 .lang { display: flex; border: 1px solid rgba(255, 255, 255, .35); }
@@ -429,3 +429,7 @@ mark.todo { background: #ffe58a; color: #3a2a00; padding: 1px 4px; font-size: .9
 .rev-note { max-width: 720px; margin: 26px auto 0; text-align: center; font-size: 13px; color: var(--muted); }
 .book-terms { margin: 18px 0 0; font-size: 13.5px; line-height: 1.6; color: rgba(255, 255, 255, .78); }
 .book-terms a { color: var(--gold-2); }
+
+/* fejléc közepes szélességen: ne törjön sorba, ne csússzon el */
+.top-right, .top-social, .lang { flex-shrink: 0; }
+@media (max-width: 1360px) and (min-width: 901px) { .top-social { display: none; } }
