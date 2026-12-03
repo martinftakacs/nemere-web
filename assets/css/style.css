@@ -47,7 +47,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 17px/1.65 var(--sans); color: var(--ink); background: var(--beige);
   /* Bodoni: a szövegméretű optikai változat – a vékony vonalak minden kijelzőn látszanak */
   font-optical-sizing: none; font-variation-settings: 'opsz' 11; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
 h1 em, h2 em { font-style: italic; color: var(--gold-ink); }
