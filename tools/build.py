@@ -9,7 +9,7 @@ Forrás: tools/template.html (magyar szöveg + data-i18n kulcsok) és assets/js/
 Kimenet: index.html (HU), en/index.html, de/index.html, sitemap.xml, robots.txt.
 A jogi oldalakhoz (impresszum, ászf, adatkezelés) a legal_build.py tartozik.
 """
-import json, os, re, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime, hashlib
 from bs4 import BeautifulSoup
 from PIL import Image
 
@@ -105,7 +105,17 @@ def build_page(lang, template):
     html = html.replace('<!--SEO-->', seo_head(lang))
     # gyökér-abszolút útvonalak, hogy a /en/ és /de/ alól is működjön
     html = re.sub(r'(src|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html)', r'\1="/\2', html)
-    return html
+    return bust(html)
+
+
+def bust(html):
+    """Verziózott CSS/JS: módosítás után a böngészők biztosan az új fájlt töltik le."""
+    def ver(m):
+        attr, slash, rel = m.group(1), m.group(2), m.group(3)
+        with open(os.path.join(ROOT, rel), 'rb') as f:
+            h = hashlib.md5(f.read()).hexdigest()[:8]
+        return '%s="%s%s?v=%s"' % (attr, slash, rel, h)
+    return re.sub(r'(src|href)="(/?)(assets/(?:css|js)/[^"?]+)"', ver, html)
 
 
 def write(rel, content):

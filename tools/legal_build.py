@@ -16,7 +16,7 @@ HEAD = '''<!DOCTYPE html>
 {robots}<link rel="canonical" href="https://www.nemereapartmans.com/{fname}">
 <link rel="icon" href="assets/logo/n-goldd.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={cssv}">
 </head>
 <body>
 <header class="legal-top">
@@ -60,7 +60,9 @@ DESC = {
 
 def page(fname, title, body):
     robots = '' if LIVE else '<meta name="robots" content="noindex, nofollow">\n'
-    html = HEAD.format(title=title, desc=DESC[fname], robots=robots, fname=fname) + body + FOOT.format(date='2026. november 1.', todo_date='')
+    import hashlib
+    cssv = hashlib.md5(open(OUT + 'assets/css/style.css', 'rb').read()).hexdigest()[:8]
+    html = HEAD.format(title=title, desc=DESC[fname], robots=robots, fname=fname, cssv=cssv) + body + FOOT.format(date='2026. november 1.', todo_date='')
     open(OUT + fname, 'w').write(html)
 
 
