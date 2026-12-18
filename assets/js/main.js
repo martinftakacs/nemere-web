@@ -60,7 +60,7 @@
     if (typeof needPrices === 'function') needPrices();
     var g = document.getElementById('dlgGallery');
     var imgs = '';
-    for (var n = 0; n < a.photos; n++) imgs += '<img src="' + photo(a, n, 'l') + '" alt="' + a.name[lang] + ' – ' + (n + 1) + '" loading="' + (n ? 'lazy' : 'eager') + '">';
+    for (var n = 0; n < a.photos; n++) imgs += '<img src="' + photo(a, n, 'l') + '" alt="' + a.name[lang] + ', ' + (n + 1) + '" loading="' + (n ? 'lazy' : 'eager') + '">';
     g.innerHTML = imgs;
     g.querySelectorAll('img').forEach(function (im, k) { im.addEventListener('click', function () { openLightbox([].map.call(g.querySelectorAll('img'), function (x) { return { src: x.src, alt: x.alt }; }), k); }); });
     var media = g.parentNode.querySelector('.dlg-media');
@@ -236,6 +236,10 @@
   });
 
   /* ---------------- Panoráma: görgetésre jobbról balra ---------------- */
+  var cue = document.getElementById('panoCue');
+  if (cue) cue.addEventListener('click', function () {
+    window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: 'smooth' });
+  });
   var pano = document.getElementById('pano'), track = document.getElementById('panoTrack'),
     pimg = document.getElementById('panoImg'), bar = document.getElementById('panoBar');
   var pan = 0, run = 0, lastW = 0, stableH = 0;

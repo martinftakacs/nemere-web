@@ -84,6 +84,8 @@ def build_page(lang, template):
     soup.html['lang'] = lang
     for el in soup.select('[data-i18n]'):
         el.string = t(lang, el['data-i18n'])
+    for el in soup.select('[data-i18n-aria]'):
+        el['aria-label'] = t(lang, el['data-i18n-aria'])
     for el in soup.select('[data-i18n-html]'):
         el.clear()
         frag = BeautifulSoup(t(lang, el['data-i18n-html']), 'html.parser')

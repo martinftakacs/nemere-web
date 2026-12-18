@@ -24,7 +24,7 @@
       noDates: 'Előbb válaszd ki a dátumokat a naptárban.', fullDay: 'Ezen az éjszakán minden apartmanunk foglalt.',
       resultsFor: 'Ajánlataink', best: 'Legjobb ajánlat', option: 'Lehetőség', person: 'fő', perNight: '/ éj',
       accommodation: 'Szállásdíj', ifa: 'Idegenforgalmi adó', total: 'Összesen', wholeHouse: 'A teljes házat egyedi áron számoltuk.',
-      none: 'A megadott időszakra és feltételekkel sajnos nincs elég szabad helyünk. Próbálj másik időpontot, vagy hívj minket – hátha találunk megoldást!',
+      none: 'A megadott időszakra és feltételekkel sajnos nincs elég szabad helyünk. Próbálj másik időpontot, vagy hívj minket, hátha találunk megoldást!',
       request: 'Ajánlatot kérek erre', requestTitle: 'Ajánlatkérés', directNote: 'Közvetlenül nálunk kedvezőbb áron foglalhatsz, mint a foglalási oldalakon!',
       copy: 'Szöveg másolása', copied: 'Kimásolva!', estimate: 'Az ár tájékoztató jellegű, a foglalást visszaigazolással véglegesítjük.',
       legendFull: 'Telt ház', legendFew: 'Kevés szabad hely', tagBaby: 'babás', tagDog: 'kutyás', tagCat: 'macskás', mailSubject: 'Ajánlatkérés', months: ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'],
@@ -38,7 +38,7 @@
       noDates: 'Please select your dates in the calendar first.', fullDay: 'All our apartments are booked for this night.',
       resultsFor: 'Our offers', best: 'Best offer', option: 'Option', person: 'guests', perNight: '/ night',
       accommodation: 'Accommodation', ifa: 'Tourist tax', total: 'Total', wholeHouse: 'Whole-house special price applied.',
-      none: 'Unfortunately we do not have enough free space for these dates and conditions. Try other dates or give us a call – we may still find a solution!',
+      none: 'Unfortunately we do not have enough free space for these dates and conditions. Try other dates or give us a call, we may still find a solution!',
       request: 'Request this offer', requestTitle: 'Request an offer', directNote: 'Booking directly with us is cheaper than on booking sites!',
       copy: 'Copy text', copied: 'Copied!', estimate: 'Prices are indicative; your booking is final once we confirm it.',
       legendFull: 'Fully booked', legendFew: 'Few places left', tagBaby: 'baby-friendly', tagDog: 'dogs welcome', tagCat: 'cats welcome', mailSubject: 'Booking request', months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -437,7 +437,7 @@
     if (extras.length) lines.push(extras.join(', '));
     if (o) {
       lines.push('');
-      o.items.forEach(function (it) { lines.push('• ' + it.apt.name + ' – ' + it.pax + ' ' + t.person); });
+      o.items.forEach(function (it) { lines.push('• ' + it.apt.name + ': ' + it.pax + ' ' + t.person); });
       lines.push(t.total + ': ~' + fmtFt(o.perNight * nights + s.adults * self.ifaRate * nights, self.lang));
     }
     return lines.join('\n');
@@ -445,7 +445,7 @@
 
   App.prototype.contactHtml = function (text) {
     var t = this.t;
-    var mail = 'mailto:' + this.email + '?subject=' + encodeURIComponent(t.mailSubject + ' – Nemere Apartmanház') +
+    var mail = 'mailto:' + this.email + '?subject=' + encodeURIComponent(t.mailSubject + ': Nemere Apartmanház') +
       '&body=' + encodeURIComponent(text + '\n\n');
     return (text ? '<div class="nk-req">' + esc(text) + '</div><button class="nk-btn ghost" data-copy="' + esc(text) + '">' + t.copy + '</button>' : '') +
       '<div class="nk-contact"><a href="tel:' + this.phone.replace(/\s/g, '') + '" target="_top">📞 ' + esc(this.phone) + '</a>' +

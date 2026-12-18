@@ -9,9 +9,9 @@ window.NEMERE_APTS = [
     floor: 'ground', entrance: 'own', kitchen: 'own',
     baby: true, dog: true, cat: true,
     text: {
-      hu: 'Földszinti, saját bejáratú otthon két hálószobával, teljesen felszerelt konyhával és hangulatos étkezősarokkal. Lépcső nélkül, pár lépésre a kerttől – kisgyerekkel, babával, kutyussal vagy nagyszülőkkel is kényelmes.',
-      en: 'A ground-floor home with its own entrance, two bedrooms, a fully equipped kitchen and a cosy dining nook. No stairs and just a few steps from the garden – easy with little ones, a baby, a dog or grandparents.',
-      de: 'Ein Zuhause im Erdgeschoss mit eigenem Eingang, zwei Schlafzimmern, voll ausgestatteter Küche und gemütlicher Essecke. Ohne Treppen und nur wenige Schritte vom Garten – ideal mit Kleinkindern, Baby, Hund oder Großeltern.'
+      hu: 'Földszinti, saját bejáratú otthon két hálószobával, teljesen felszerelt konyhával és hangulatos étkezősarokkal. Lépcső nélkül, pár lépésre a kerttől, így kisgyerekkel, babával, kutyussal vagy nagyszülőkkel is kényelmes.',
+      en: 'A ground-floor home with its own entrance, two bedrooms, a fully equipped kitchen and a cosy dining nook. No stairs and just a few steps from the garden, so it’s easy with little ones, a baby, a dog or grandparents.',
+      de: 'Ein Zuhause im Erdgeschoss mit eigenem Eingang, zwei Schlafzimmern, voll ausgestatteter Küche und gemütlicher Essecke. Ohne Treppen und nur wenige Schritte vom Garten, ideal mit Kleinkindern, Baby, Hund oder Großeltern.'
     },
     beds: { hu: '2 franciaágy + kihúzható pótágy', en: '2 double beds + pull-out extra bed', de: '2 Doppelbetten + ausziehbares Zustellbett' }
   },
@@ -35,9 +35,9 @@ window.NEMERE_APTS = [
     floor: 'upper', entrance: 'hall', kitchen: 'shared',
     baby: true, dog: false, cat: true,
     text: {
-      hu: 'Három hálószoba az emeleten, kettőből erkélyről látszik a Balaton egy szelete. Nagyobb családoknak, baráti társaságoknak – a szomszédos Baráti apartmannal egybenyitva akár 12 főnek is otthont ad.',
-      en: 'Three upstairs bedrooms, two of them with a balcony and a glimpse of Lake Balaton. Made for larger families and groups – opened up together with the neighbouring Friends’ Apartment it sleeps up to 12.',
-      de: 'Drei Schlafzimmer im Obergeschoss, zwei davon mit Balkon und Blick auf ein Stück Balaton. Für größere Familien und Gruppen – zusammen mit dem benachbarten Freundes-Apartment bis zu 12 Personen.'
+      hu: 'Három hálószoba az emeleten, kettőből erkélyről látszik a Balaton egy szelete. Nagyobb családoknak, baráti társaságoknak. A szomszédos Baráti apartmannal egybenyitva akár 12 főnek is otthont ad.',
+      en: 'Three upstairs bedrooms, two of them with a balcony and a glimpse of Lake Balaton. Made for larger families and groups. Opened up together with the neighbouring Friends’ Apartment it sleeps up to 12.',
+      de: 'Drei Schlafzimmer im Obergeschoss, zwei davon mit Balkon und Blick auf ein Stück Balaton. Für größere Familien und Gruppen. Zusammen mit dem benachbarten Freundes-Apartment bis zu 12 Personen.'
     },
     beds: { hu: '3 franciaágy + 2 pótágy (gyereknek)', en: '3 double beds + 2 extra beds (for children)', de: '3 Doppelbetten + 2 Zustellbetten (für Kinder)' }
   },
@@ -48,9 +48,9 @@ window.NEMERE_APTS = [
     floor: 'attic', entrance: 'hall', kitchen: 'shared',
     baby: false, dog: false, cat: false,
     text: {
-      hu: 'Tetőtéri apartman két hálószobával, mindkettőben két különálló ággyal – ideális baráti társaságnak. Fürdőkád és zuhany is van, a Panoráma apartmannal egybenyitható.',
-      en: 'An attic apartment with two bedrooms, each with two single beds – ideal for a group of friends. Bath and shower, and it opens up to the Panorama Apartment.',
-      de: 'Ein Dachgeschoss-Apartment mit zwei Schlafzimmern mit je zwei Einzelbetten – ideal für Freunde. Badewanne und Dusche, verbindbar mit dem Panorama-Apartment.'
+      hu: 'Tetőtéri apartman két hálószobával, mindkettőben két különálló ággyal, ideális baráti társaságnak. Fürdőkád és zuhany is van, a Panoráma apartmannal egybenyitható.',
+      en: 'An attic apartment with two bedrooms, each with two single beds, ideal for a group of friends. Bath and shower, and it opens up to the Panorama Apartment.',
+      de: 'Ein Dachgeschoss-Apartment mit zwei Schlafzimmern mit je zwei Einzelbetten, ideal für Freunde. Badewanne und Dusche, verbindbar mit dem Panorama-Apartment.'
     },
     beds: { hu: '4 egyszemélyes ágy (2 + 2)', en: '4 single beds (2 + 2)', de: '4 Einzelbetten (2 + 2)' }
   },
@@ -61,9 +61,9 @@ window.NEMERE_APTS = [
     floor: 'attic', entrance: 'own', kitchen: 'tea',
     baby: false, dog: false, cat: true,
     text: {
-      hu: 'Saját bejáratú tetőtéri szállás a különálló kisházban, saját fürdővel és teakonyhával. Egyszerű, barátságos és kedvező árú – fiataloknak, rövid balatoni kiruccanásra.',
-      en: 'An attic stay with its own entrance in the separate cottage, with a private bathroom and kitchenette. Simple, friendly and good value – perfect for young travellers and short Balaton breaks.',
-      de: 'Ein Dachgeschoss-Quartier mit eigenem Eingang im separaten Häuschen, mit eigenem Bad und Teeküche. Einfach, freundlich und preiswert – ideal für junge Gäste und kurze Balaton-Ausflüge.'
+      hu: 'Saját bejáratú tetőtéri szállás a különálló kisházban, saját fürdővel és teakonyhával. Egyszerű, barátságos és kedvező árú, fiataloknak, rövid balatoni kiruccanásra.',
+      en: 'An attic stay with its own entrance in the separate cottage, with a private bathroom and kitchenette. Simple, friendly and good value, perfect for young travellers and short Balaton breaks.',
+      de: 'Ein Dachgeschoss-Quartier mit eigenem Eingang im separaten Häuschen, mit eigenem Bad und Teeküche. Einfach, freundlich und preiswert, ideal für junge Gäste und kurze Balaton-Ausflüge.'
     },
     beds: { hu: '4 egyszemélyes ágy', en: '4 single beds', de: '4 Einzelbetten' }
   }
