@@ -1,9 +1,12 @@
 /* Apartmanok adatai – itt lehet szöveget, képet, jellemzőt módosítani.
  * id = a Channel Manager azonosítója (apt1…apt5), letter = a ház belső jelölése (A…E)
  * price: az árlistából (Google Táblázat) automatikusan töltődik, ha elérhető. */
+/* ÁRAK: a priceFrom az apartman legalacsonyabb éjszakai ára forintban („-tól” ár).
+   Ezt látják a Google és az MI-rendszerek, ha az élő ártáblázat nem töltődik be.
+   Árváltozáskor itt írd át a számot (pl. priceFrom: 62000), majd: python3 tools/build.py */
 window.NEMERE_APTS = [
   {
-    id: 'apt1', letter: 'A', priceKey: 'Családi', photos: 10,
+    id: 'apt1', priceFrom: 58000, letter: 'A', priceKey: 'Családi', photos: 10,
     name: { hu: 'Családi apartman', en: 'Family Apartment', de: 'Familien-Apartment' },
     guests: '4 + 2', bedrooms: 2,
     floor: 'ground', entrance: 'own', kitchen: 'own',
@@ -16,7 +19,7 @@ window.NEMERE_APTS = [
     beds: { hu: "2 franciaágy + kihúzható 2 személyes pótágy", en: "2 double beds + pull-out double extra bed", de: "2 Doppelbetten + ausziehbares Doppel-Zustellbett" }
   },
   {
-    id: 'apt2', letter: 'B', priceKey: 'Hajós', photos: 10,
+    id: 'apt2', priceFrom: 58000, letter: 'B', priceKey: 'Hajós', photos: 10,
     name: { hu: 'Hajós apartman', en: 'Sailor’s Apartment', de: 'Segler-Apartment' },
     guests: '4 + 1', bedrooms: 2,
     floor: 'ground', entrance: 'own', kitchen: 'own',
@@ -30,7 +33,7 @@ window.NEMERE_APTS = [
     beds: { hu: "2 franciaágy + egyszemélyes pótágy", en: "2 double beds + single extra bed", de: "2 Doppelbetten + Einzel-Zustellbett" }
   },
   {
-    id: 'apt3', letter: 'C', priceKey: 'Panoráma', photos: 12,
+    id: 'apt3', priceFrom: 58000, letter: 'C', priceKey: 'Panoráma', photos: 12,
     name: { hu: 'Panoráma apartman', en: 'Panorama Apartment', de: 'Panorama-Apartment' },
     guests: '6 + 2', bedrooms: 3,
     floor: 'upper', entrance: 'hall', kitchen: 'shared',
@@ -43,7 +46,7 @@ window.NEMERE_APTS = [
     beds: { hu: '3 franciaágy + 2 pótágy (gyereknek)', en: '3 double beds + 2 extra beds (for children)', de: '3 Doppelbetten + 2 Zustellbetten (für Kinder)' }
   },
   {
-    id: 'apt4', letter: 'D', priceKey: 'Baráti', photos: 7,
+    id: 'apt4', priceFrom: 40000, letter: 'D', priceKey: 'Baráti', photos: 7,
     name: { hu: 'Baráti apartman', en: 'Friends’ Apartment', de: 'Freundes-Apartment' },
     guests: '4', bedrooms: 2,
     floor: 'attic', entrance: 'hall', kitchen: 'shared',
@@ -57,7 +60,7 @@ window.NEMERE_APTS = [
     beds: { hu: "4 egyszemélyes ágy", en: "4 single beds", de: "4 Einzelbetten" }
   },
   {
-    id: 'apt5', letter: 'E', priceKey: 'Kisház', photos: 5,
+    id: 'apt5', priceFrom: 40000, letter: 'E', priceKey: 'Kisház', photos: 5,
     name: { hu: 'Kisház apartman', en: 'Cottage Apartment', de: 'Häuschen-Apartment' },
     guests: '4', bedrooms: 2,
     floor: 'attic', entrance: 'own', kitchen: 'tea',

@@ -125,7 +125,9 @@ def apts_main(lang):
                 (t(lang, 'spec_floor'), t(lang, 'floor_' + a['floor'])), (t(lang, 'spec_entrance'), t(lang, 'entrance_' + a['entrance'])),
                 (t(lang, 'spec_kitchen'), t(lang, 'kitchen_' + a['kitchen'])), (t(lang, 'dlg_welcome'), welcome)]
         specs = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
-        specs += '<div hidden><dt>%s</dt><dd data-price="%s"></dd></div>' % (t(lang, 'dlg_from'), a['priceKey'])
+        loc = {'hu': 'hu-HU', 'en': 'en-GB', 'de': 'de-DE'}[lang]
+        num = '{:,}'.format(a['priceFrom']).replace(',', '\u00a0' if lang != 'en' else ',')
+        specs += '<div><dt>%s</dt><dd data-price="%s">%s Ft %s</dd></div>' % (t(lang, 'dlg_from'), a['priceKey'], num, t(lang, 'per_night'))
         pics = ''.join('<button type="button" data-full="%s"><img src="%s" alt="%s, %d" loading="%s"></button>'
                        % (photo(a, i, 'l'), photo(a, i, 'l'), a['name'][lang], i + 1, 'eager' if n == 0 and i < 2 else 'lazy')
                        for i in range(a['photos']))
@@ -249,6 +251,7 @@ def ratings_html(lang):
 def llms_txt():
     r = '; '.join('%s %s (%d reviews)' % (n, sc.replace(',', '.'), c) for n, sc, c in RATINGS)
     rh = '; '.join('%s %s (%d értékelés)' % (n, sc, c) for n, sc, c in RATINGS)
+    prices = '; '.join('%s from %s HUF' % (a['name']['en'], '{:,}'.format(a['priceFrom'])) for a in APTS)
     return """# Nemere Apartmanház (Nemere Apartments), Balatonkenese, Hungary
 
 > Family-run holiday apartment house with five self-catering apartments (11 bedrooms, up to 27 guests with extra beds) in the centre of Balatonkenese, on the eastern shore of Lake Balaton, two streets from the lake. Open all year. Garden jacuzzi and Finnish sauna for guests. Book directly with the owners, with no booking-site fees.
@@ -262,7 +265,7 @@ def llms_txt():
 - Garden: covered terraces with a table for each apartment, table tennis, table football, charcoal grill, two large cauldrons for outdoor cooking, enclosed garden with fairy-tale and animal figures.
 - Families: cot, high chair, toys, enclosed garden. Pets: welcome in selected apartments (dogs and/or cats).
 - Groups: up to 27 people all year; outside the summer season two ground-floor apartments open into one shared room for meals and evenings.
-- Check-in from 14:00, check-out by 10:00. Parking on the street or in the courtyard, depending on occupancy.
+- Check-in from 14:00, check-out by 10:00. Parking is currently free, on the street or in the courtyard (first come, first served).\n- The jacuzzi and the sauna are currently free of charge for guests.\n- Prices per apartment per night (from, as of %(date)s): %(prices)s. Direct booking on the website or by phone, with no booking-site fees.
 - Guest ratings (as of %(date)s): %(r)s.
 - Nearby: beach, marina, bakery and restaurants within walking distance; Soós Hill lookout, the high loess bank and the Tatar Holes; the Balaton cycle route passes through town. Balatonalmádi, Balatonfüred and Siófok are a short drive away; Budapest is about an hour by car.
 
@@ -274,8 +277,8 @@ def llms_txt():
 - [English site](%(site)s/en/) · [German site](%(site)s/de/)
 
 ## Magyarul
-Családi üzemeltetésű apartmanház Balatonkenese központjában, a Balaton keleti partján, két utcányira a tótól. Öt apartman, 11 hálószoba, pótágyakkal akár 27 fő. Egész évben nyitva. Jacuzzi és finn szauna a vendégeknek. Közvetlen foglalás plusz költségek nélkül: +36 70 258 7981, kenese@nemereapartmans.hu. Vendégértékelések (%(date)s): %(rh)s.
-""" % {'site': SITE, 'date': RATINGS_DATE, 'r': r, 'rh': rh}
+Családi üzemeltetésű apartmanház Balatonkenese központjában, a Balaton keleti partján, két utcányira a tótól. Öt apartman, 11 hálószoba, pótágyakkal akár 27 fő. Egész évben nyitva. Jacuzzi és finn szauna a vendégeknek. Jacuzzi és szauna jelenleg díjmentes, a parkolás ingyenes (érkezési sorrendben). Közvetlen foglalás plusz költségek nélkül: +36 70 258 7981, kenese@nemereapartmans.hu. Vendégértékelések (%(date)s): %(rh)s.
+""" % {'site': SITE, 'date': RATINGS_DATE, 'r': r, 'rh': rh, 'prices': prices}
 
 
 def build_page(lang, template, kind='home'):
@@ -330,7 +333,7 @@ def build_page(lang, template, kind='home'):
     html = str(soup)
     html = html.replace('<!--SEO-->', seo_head(lang, kind))
     # gyökér-abszolút útvonalak, hogy a /en/ és /de/ alól is működjön
-    html = re.sub(r'(src|srcset|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html)', r'\1="/\2', html)
+    html = re.sub(r'(src|srcset|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html|akadalymentesseg\.html)', r'\1="/\2', html)
     return bust(html)
 
 
@@ -354,7 +357,7 @@ def write(rel, content):
 # A régi (Google Sites) oldal címei, amelyeket a Google még ismer: ezekről az új oldal megfelelő részére irányítunk.
 OLD_REDIRECTS = {
     'apartmanház': '/', 'balatoni-apartmanjaink': '/apartmanok/', 'arak': '/apartmanok/',
-    'foglaltsag': '/#foglalas', 'balatonkenese': '/#kenese',
+    'foglaltsag': '/#foglalas', 'foglalas': '/#foglalas', 'balatonkenese': '/#kenese',
 }
 
 
@@ -398,7 +401,7 @@ def main():
             write(p.strip('/') + ('/' if p != '/' else '') + 'index.html', build_page(lang, template, kind))
             urls.append('<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE + p, today, alt))
     urls += ['<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>' % (SITE, f, today)
-             for f in ('impresszum.html', 'aszf.html', 'adatkezeles.html')]
+             for f in ('impresszum.html', 'aszf.html', 'adatkezeles.html', 'akadalymentesseg.html')]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + '\n'.join(urls) + '\n</urlset>\n')

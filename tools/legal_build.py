@@ -20,7 +20,7 @@ HEAD = '''<!DOCTYPE html>
 </head>
 <body>
 <header class="legal-top">
-  <a href="/" aria-label="Vissza a főoldalra"><img src="assets/logo/fo-white.svg" alt="Nemere Apartmanház Balatonkenese"></a>
+  <a href="/" aria-label="Vissza a főoldalra"><img src="assets/logo/kotel-white.svg" alt="Nemere Apartmanház Balatonkenese"></a>
   <a href="index.html">← Vissza a főoldalra</a>
 </header>
 <main class="legal">
@@ -33,7 +33,7 @@ HEAD = '''<!DOCTYPE html>
 FOOT = '''<p><em>Hatályos: {date}{todo_date}</em></p>
 </main>
 <footer class="foot"><div class="wrap foot-inner">
-  <nav class="foot-links"><a href="impresszum.html">Impresszum</a><a href="aszf.html">ÁSZF</a><a href="adatkezeles.html">Adatkezelési tájékoztató</a></nav>
+  <nav class="foot-links"><a href="impresszum.html">Impresszum</a><a href="aszf.html">ÁSZF</a><a href="adatkezeles.html">Adatkezelési tájékoztató</a><a href="akadalymentesseg.html">Akadálymentesség</a></nav>
   <span>NTAK reg. szám: EG24094711 · © 2026 Nemere Apartmanház</span>
 </div></footer>
 </body>
@@ -54,6 +54,7 @@ LIVE = '--live' in sys.argv or 'nemereapartmans.com' in open(os.path.join(os.pat
 DESC = {
     'impresszum.html': 'A Nemere Apartmanház (Balatonkenese) üzemeltetőjének adatai: Szeráf Pannónia Kft., elérhetőségek, NTAK-regisztrációs szám.',
     'aszf.html': 'A Nemere Apartmanház foglalási és lemondási feltételei: előleg, fizetési módok, érkezés és távozás, házirend.',
+    'akadalymentesseg.html': 'A Nemere Apartmanház weboldalának akadálymentességi nyilatkozata: mit teljesít az oldal, mik az ismert korlátok, és hová jelezheted, ha akadályba ütközöl.',
     'adatkezeles.html': 'Hogyan kezeli a Nemere Apartmanház a vendégek és a weboldal látogatóinak személyes adatait.',
 }
 
@@ -216,3 +217,49 @@ page('adatkezeles.html', 'Adatkezelési tájékoztató', f'''
 <p>Az adatkezelő a személyes adatokhoz való hozzáférést a szükséges személyekre korlátozza, a rendszerekhez kétlépcsős azonosítással védett fiókokon keresztül fér hozzá, és megtesz minden ésszerű technikai és szervezési intézkedést az adatok védelme érdekében.</p>
 ''')
 print('ok')
+
+
+# ---------------------------------------------------------------- AKADÁLYMENTESSÉG
+page('akadalymentesseg.html', 'Akadálymentességi nyilatkozat', f'''
+<p>A {COMPANY} (a Nemere Apartmanház üzemeltetője) fontosnak tartja, hogy weboldalát mindenki használni tudja, ezért törekszik arra, hogy a <a href="https://www.nemereapartmans.com/">www.nemereapartmans.com</a> oldal megfeleljen a WCAG 2.1 irányelv AA szintjének és az EN 301 549 európai szabványnak.</p>
+<p>Ez a nyilatkozat a weboldal minden aloldalára és nyelvi változatára (magyar, angol, német) vonatkozik.</p>
+{T('Ellenőrizendő: mikrovállalkozásként a 2025. június 28-tól alkalmazandó akadálymentességi követelmények (EAA) szolgáltatásokra vonatkozó része várhatóan nem kötelező ránk – ellenőrizendő; a nyilatkozatot önkéntesen tesszük közzé.')}
+
+<h2>Megfelelőségi státusz</h2>
+<p>A weboldal saját ellenőrzésünk alapján <strong>részben megfelel</strong> a WCAG 2.1 AA szintnek: a lent felsorolt kivételekkel a követelmények teljesülnek.</p>
+
+<h2>Amit a weboldal biztosít</h2>
+<ul>
+  <li>Minden tartalmi képnek van szöveges leírása (alt szöveg) mindhárom nyelven; a díszítő képeket a felolvasóprogramok átugorják.</li>
+  <li>Az oldal teljes egészében billentyűzettel használható: a Tab billentyűvel minden link és gomb sorban elérhető, az Enter megnyitja, a képnézegetőben a nyilak lapoznak, az Esc bezárja.</li>
+  <li>Az első Tab lenyomásra megjelenik az „Ugrás a tartalomra” link, amellyel a menü átugorható.</li>
+  <li>A kijelölt (fókuszban lévő) elem jól látható keretet kap.</li>
+  <li>A szövegek és a háttér színe között megfelelő a kontraszt; a betűk a böngészőben 200%-ig nagyíthatók tartalomvesztés nélkül.</li>
+  <li>Minden oldal nyelve jelölve van, így a felolvasóprogramok a helyes kiejtést használják.</li>
+  <li>Az ikonos gombok (közösségi oldalak, menü, lapozás) szöveges nevet kaptak.</li>
+  <li>Ha a készüléken be van kapcsolva a „mozgás csökkentése” beállítás, az oldal kikapcsolja az animációkat, a panorámakép pedig sima görgetéssel nézhető.</li>
+  <li>Az oldalon nincs időkorlát, automatikusan induló hang vagy villogó tartalom.</li>
+</ul>
+
+<h2>Ismert korlátok</h2>
+<ul>
+  <li>A jogi oldalak (impresszum, ÁSZF, adatkezelési tájékoztató és ez a nyilatkozat) egyelőre csak magyarul érhetők el.</li>
+  <li>A foglalási naptár és az árak egy külső szolgáltatásból (Google-táblázat) töltődnek be; ha ez átmenetileg nem elérhető, kérjük, telefonon vagy e-mailben érdeklődj.</li>
+  <li>Az útvonaltervező linkek (Google Maps, Waze, Apple Maps) és a közösségi oldalak külső szolgáltatók oldalaira visznek, ezek akadálymentességéért nem tudunk felelősséget vállalni.</li>
+  <li>A kerti panorámakép görgetésre mozdul; a kép tartalmát szöveges leírás is ismerteti.</li>
+</ul>
+
+<h2>A nyilatkozat elkészítése</h2>
+<p>A nyilatkozat 2026. december 19-én készült, önértékelés alapján: automatikus ellenőrzéssel (képleírások, címsorok, űrlapmezők, gombnevek, kontraszt) és kézi billentyűzetes teszteléssel asztali gépen és mobiltelefonon. A nyilatkozatot évente, illetve a weboldal jelentős módosításakor felülvizsgáljuk.</p>
+
+<h2>Visszajelzés és elérhetőség</h2>
+<p>Ha a weboldal bármely részét nem tudod használni, vagy akadálymentességi hibát találsz, kérjük, jelezd nekünk – a kért információt más formában (például telefonon vagy e-mailben) is megadjuk.</p>
+<dl>
+  <dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+  <dt>Telefon</dt><dd><a href="tel:+36702587981">{PHONE}</a></dd>
+</dl>
+<p>A bejelentésekre legkésőbb 30 napon belül válaszolunk.</p>
+
+<h2>Jogorvoslat</h2>
+<p>Ha a válaszunkkal nem vagy elégedett, panaszoddal fordulhatsz {T('az illetékes piacfelügyeleti hatósághoz – a hatóság neve és elérhetősége ellenőrizendő')}, illetve fogyasztói jogvita esetén a Fejér Vármegyei Békéltető Testülethez.</p>
+''')

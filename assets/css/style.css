@@ -555,3 +555,5 @@ main:focus { outline: none; }
 .ratings strong { color: var(--gold-2); font-weight: 500; }
 .ratings small { color: rgba(255, 255, 255, .55); font-size: 12px; }
 .ratings-label { width: 100%; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.card:focus-visible, .gallery button:focus-visible { outline-offset: 4px; }
