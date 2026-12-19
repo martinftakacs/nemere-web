@@ -520,3 +520,31 @@ mark.todo { background: #ffe58a; color: #3a2a00; padding: 1px 4px; font-size: .9
   .story-name { font-size: 13px; }
 }
 .apt-full .dlg-specs div[hidden] { display: none; }
+
+/* ---------- Vendégeinknek ---------- */
+.gst-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.btn-ghost { border: 1px solid rgba(214, 189, 138, .7); color: var(--gold-2); background: transparent; }
+.btn-ghost:hover { background: rgba(214, 189, 138, .12); }
+.gst { padding: clamp(50px, 7vw, 90px) 0; background: var(--beige); }
+.gst-block { padding: 0 0 clamp(40px, 5vw, 64px); margin-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(12, 23, 51, .14); }
+.gst-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.gst h2 { font-size: clamp(30px, 3.4vw, 44px); margin-bottom: 18px; }
+.gst-lead { color: var(--muted); max-width: 640px; }
+.gst-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 8px; }
+.gst-card { background: var(--sand); padding: 24px 24px 18px; border-top: 2px solid var(--gold); }
+.gst-card h3 { font-size: 24px; }
+.gst-town { margin: 4px 0 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+.gst-card ul { list-style: none; margin: 0; padding: 0; }
+.gst-card li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(12, 23, 51, .12); font-size: 15px; }
+.gst-card li span { color: var(--muted); }
+.gst-card li a { color: var(--ink); font-weight: 500; text-align: right; }
+.gst-navs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.btn-out { display: inline-block; padding: 12px 22px; border: 1px solid var(--navy); color: var(--navy); text-decoration: none; font-size: 14px; letter-spacing: .06em; transition: background .2s, color .2s; }
+.btn-out:hover { background: var(--navy); color: #fff; }
+.gst-gel summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; }
+.gst-gel summary::-webkit-details-marker { display: none; }
+.gst-gel summary::after { content: "+"; font: 300 32px/1 var(--sans); color: var(--gold-ink); }
+.gst-gel[open] summary::after { content: "−"; }
+.gst-gel summary h2 { margin: 0; }
+.gst-gel p { color: var(--muted); font-size: 15px; max-width: 820px; }
+.nowrap { white-space: nowrap; }

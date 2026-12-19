@@ -21,6 +21,7 @@ PATHS = {   # oldaltípus -> nyelv -> útvonal
     'home': LANGS,
     'apts': {'hu': '/apartmanok/', 'en': '/en/apartments/', 'de': '/de/apartments/'},
     'grp': {'hu': '/csoportoknak/', 'en': '/en/groups/', 'de': '/de/gruppen/'},
+    'guest': {'hu': '/vendeg/', 'en': '/en/guests/', 'de': '/de/gaeste/'},
 }
 OLD_SITE = 'https://sites.google.com/view/nemere'   # a régi (Google Sites) weboldal címe; ha megvan, a láblécben megjelenik a „Régi weboldalunk” link
 OG_LOCALE = {'hu': 'hu_HU', 'en': 'en_GB', 'de': 'de_DE'}
@@ -53,7 +54,8 @@ def esc(s):
 
 def seo_head(lang, kind='home'):
     url = SITE + PATHS[kind][lang]
-    title, desc = {'home': ('meta_title', 'meta_desc'), 'apts': ('aptsp_title', 'aptsp_desc'), 'grp': ('grpp_title', 'grpp_desc')}[kind]
+    title, desc = {'home': ('meta_title', 'meta_desc'), 'apts': ('aptsp_title', 'aptsp_desc'), 'grp': ('grpp_title', 'grpp_desc'),
+                   'guest': ('gst_title', 'gst_desc')}[kind]
     title, desc = t(lang, title), t(lang, desc)
     ld = {
         '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': SITE + '/#szallas',
@@ -157,13 +159,88 @@ def grp_main(lang):
         '<div class="grp-page-gallery gallery">%s</div></div></section>' % pics])
 
 
+GUEST_RESTAURANTS = [
+    {'name': 'Nike étterem', 'town': 'Balatonfűzfő', 'links': [('web', 'https://nikeétterem.hu', 'nikeétterem.hu')],
+     'phones': [('mobile', '+36 20 952 1768'), ('landline', '+36 88 586 155')]},
+    {'name': 'Kenese Bistro Bringatanya', 'town': 'Balatonkenese', 'links': [('fb', 'https://www.facebook.com/kenesebistro/', 'Facebook')],
+     'phones': [('phone', '+36 30 455 0598')]},
+    {'name': 'Bringa Pizza Balatonkenese', 'town': 'Balatonkenese', 'links': [('fb', 'https://www.facebook.com/people/Bringa-Pizza-Balatonkenese/61590627742049/', 'Facebook')],
+     'phones': [('phone', '+36 20 299 9277')]},
+]
+NAV_LINKS = [('Google Maps', 'https://maps.app.goo.gl/N2wvhYW5vLNQtxCt8'),
+             ('Waze', 'https://ul.waze.com/ul?place=ChIJFeQBcmuTaUcRgkZudwma7Rs&ll=47.03509390%2C18.11223230&navigate=yes'),
+             ('Apple Maps', 'https://maps.apple.com/?address=Sz%C3%A9chenyi%20Istv%C3%A1n%20utca%2028,%208174%20Balatonkenese&ll=47.035124,18.112163&q=Nemere%20Apartmanh%C3%A1z')]
+RECEPTION = '+36 70 501 2901'
+REVIEW_URL = 'https://g.page/r/CYJGbncJmu0bEBM/review'
+GEL_INCI = ('Aqua, Sodium Laureth Sulfate, Sodium Chloride, Cocamidopropyl Betaine, Hydrolyzed Milk Protein, Mel, Niacinamide, '
+            'Coco-Glucoside, Glyceryl Oleate, Tocopherol, Hydrogenated Palm Glycerides Citrate, Glycerin, Starch Hydroxypropyltrimonium Chloride, '
+            'PEG-3 Distearate, Sodium Sulfate, Propylene Glycol, Parfum, Sodium Benzoate, Potassium Sorbate, Benzoic Acid, Citric Acid, '
+            'Sodium Hydroxide, CI 15510, CI 16035, CI 19140, CI 15985, CI 47005')
+GEL_HU = ('víz, nátrium-laureth-szulfát, nátrium-klorid, kokamidopropil-betain, hidrolizált tejfehérje, méz, niacinamid, kókusz-glükozid, '
+          'gliceril-oleát, tokoferol, hidrogénezett pálma-glicerid-citrát, glicerin, keményítő-hidroxipropil-trimónium-klorid, PEG-3-disztearát, '
+          'nátrium-szulfát, propilénglikol, parfüm, nátrium-benzoát, kálium-szorbát, benzoesav, citromsav, nátrium-hidroxid, '
+          'CI 15510, CI 16035, CI 19140, CI 15985, CI 47005')
+G = {
+    'hu': dict(title='Vendégeinknek', lead='Ezen az oldalon az apartmant foglalt, hozzánk érkező, illetve nálunk tartózkodó vendégeink számára találhatók hasznos információk.',
+               call='Recepció hívása', review='Vélemény írása', nav='Irány az apartman!', nav_lead='Útvonaltervezés a 8174 Balatonkenese, Széchenyi István u. 28. címre:',
+               food='Pizza és ételrendelés', web='Weboldal', mobile='Mobil', landline='Vezetékes', phone='Telefon',
+               gel='Tusfürdőink leírása', gel_lead='50 ml, HDPE flakon. Tejes és mézes vagy egzotikus mangó (vagy citrusos) illattal. Gyengéden ápoló komplexszel.',
+               gel_warn='Szembe ne kerüljön!', gel_ing='Összetevők', gel_resp='Felelős személy',
+               review_lead='Ha jól érezted magad nálunk, egy rövid Google-értékeléssel sokat segítesz nekünk.'),
+    'en': dict(title='For our guests', lead='Useful information for guests who have booked an apartment, are on their way, or are staying with us.',
+               call='Call reception', review='Write a review', nav='Directions to the house', nav_lead='Get directions to Széchenyi István u. 28, 8174 Balatonkenese:',
+               food='Pizza and food delivery', web='Website', mobile='Mobile', landline='Landline', phone='Phone',
+               gel='About our shower gels', gel_lead='50 ml, HDPE bottle. Milk and honey or exotic mango (or citrus) scent, with a gentle care complex.',
+               gel_warn='Avoid contact with eyes.', gel_ing='Ingredients', gel_resp='Responsible person',
+               review_lead='If you enjoyed your stay, a short Google review helps us a lot.'),
+    'de': dict(title='Für unsere Gäste', lead='Nützliche Informationen für Gäste, die ein Apartment gebucht haben, gerade anreisen oder bei uns wohnen.',
+               call='Rezeption anrufen', review='Bewertung schreiben', nav='Anfahrt zum Haus', nav_lead='Route zur Adresse Széchenyi István u. 28, 8174 Balatonkenese:',
+               food='Pizza und Essen bestellen', web='Website', mobile='Mobil', landline='Festnetz', phone='Telefon',
+               gel='Unsere Duschgels', gel_lead='50 ml, HDPE-Flasche. Duft Milch und Honig oder exotische Mango (oder Zitrus), mit sanftem Pflegekomplex.',
+               gel_warn='Kontakt mit den Augen vermeiden.', gel_ing='Inhaltsstoffe', gel_resp='Verantwortliche Person',
+               review_lead='Wenn es Ihnen bei uns gefallen hat, hilft uns eine kurze Google-Bewertung sehr.'),
+}
+
+
+def tel(n):
+    return 'tel:' + n.replace(' ', '')
+
+
+def guest_main(lang):
+    g, home = G[lang], LANGS[lang]
+    cards = ''
+    for r in GUEST_RESTAURANTS:
+        rows = ''.join('<li><span>%s</span><a href="%s">%s</a></li>' % (g[k], tel(n), n) for k, n in r['phones'])
+        rows += ''.join('<li><span>%s</span><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (g['web'] if k == 'web' else 'Facebook', u, lbl) for k, u, lbl in r['links'])
+        cards += '<article class="gst-card"><h3>%s</h3><p class="gst-town">%s</p><ul>%s</ul></article>' % (r['name'], r['town'], rows)
+    navs = ''.join('<a class="btn-out" href="%s" target="_blank" rel="noopener">%s</a>' % (esc(u), n) for n, u in NAV_LINKS)
+    ing = '<p><strong>Ingredients:</strong> %s</p>' % GEL_INCI
+    if lang != 'en':
+        ing += '<p lang="hu"><strong>Összetevők:</strong> %s</p>' % GEL_HU
+    return ''.join([
+        '<section class="sub-hero"><div class="wrap">',
+        '<nav class="crumbs" aria-label="breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></nav>' % (home, t(lang, 'back_home'), g['title']),
+        '<h1>%s</h1><p class="sec-lead">%s</p>' % (g['title'], g['lead']),
+        '<div class="gst-actions"><a class="btn btn-gold" href="%s">%s · <span class="nowrap">%s</span></a><a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%s</a></div>'
+        % (tel(RECEPTION), g['call'], RECEPTION, REVIEW_URL, g['review']),
+        '</div></section>',
+        '<section class="gst"><div class="wrap">',
+        '<div class="gst-block"><h2>%s</h2><div class="gst-cards">%s</div></div>' % (g['food'], cards),
+        '<div class="gst-block"><h2>%s</h2><p class="gst-lead">%s</p><div class="gst-navs">%s</div></div>' % (g['nav'], g['nav_lead'], navs),
+        '<div class="gst-block"><h2>%s</h2><p class="gst-lead">%s</p><p><a class="btn btn-gold" href="%s" target="_blank" rel="noopener">%s</a></p></div>' % (g['review'], g['review_lead'], REVIEW_URL, g['review']),
+        '<details class="gst-block gst-gel"><summary><h2>%s</h2></summary><p>%s <strong>%s</strong></p>%s'
+        '<p class="fine">%s: Dirk Rossmann GmbH, Isernhägener Str. 16, 30938 Burgwedel, Németország / Germany</p></details>'
+        % (g['gel'], g['gel_lead'], g['gel_warn'], ing, g['gel_resp']),
+        '</div></section>'])
+
+
 def build_page(lang, template, kind='home'):
     soup = BeautifulSoup(template, 'html.parser')
     soup.html['lang'] = lang
     if kind != 'home':
         main = soup.find('main')
         main.clear()
-        main.append(BeautifulSoup(apts_main(lang) if kind == 'apts' else grp_main(lang), 'html.parser'))
+        main.append(BeautifulSoup({'apts': apts_main, 'grp': grp_main, 'guest': guest_main}[kind](lang), 'html.parser'))
         soup.body['class'] = 'sub'
         for sc in soup.find_all('script', src=True):
             if 'kereso' in sc['src']:
@@ -230,7 +307,7 @@ def write(rel, content):
 # A régi (Google Sites) oldal címei, amelyeket a Google még ismer: ezekről az új oldal megfelelő részére irányítunk.
 OLD_REDIRECTS = {
     'apartmanház': '/', 'balatoni-apartmanjaink': '/apartmanok/', 'arak': '/apartmanok/',
-    'foglaltsag': '/#foglalas', 'vendeg': '/', 'balatonkenese': '/#kenese',
+    'foglaltsag': '/#foglalas', 'balatonkenese': '/#kenese',
 }
 
 
