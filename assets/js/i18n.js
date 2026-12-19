@@ -64,7 +64,7 @@ window.NEMERE_I18N = {
     nav_apts: 'Apartments', nav_house: 'The house', nav_book: 'Booking', nav_area: 'Balatonkenese', nav_contact: 'Contact',
     hero_kicker: 'On the eastern shore of Lake Balaton!',
     hero_title: 'Cosy apartments<br><em>by Lake Balaton, all year round</em>',
-    hero_lead: 'Unwind from everyday life in the 11 rooms of our five apartments and in our well-kept garden. Our jacuzzi and sauna make for a perfect wellness experience, and from the town centre you can set out to discover everything active Balatonkenese has to offer.',
+    hero_lead: 'Unwind from everyday life in the 11 rooms of our five apartments and in our well-kept garden. Our jacuzzi and sauna make for a perfect wellness experience, and from our town centre location you can set out to discover everything active Balatonkenese has to offer.',
     hero_cta: 'Check availability', hero_call: 'Call us',
     fact_apts: 'apartments', fact_beds: 'guests', fact_open_dt: 'All year', fact_open: 'open',
     apts_kicker: 'Our apartments', apts_title: 'One garden, two houses, <em>five apartments</em>',

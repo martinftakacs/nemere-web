@@ -22,12 +22,12 @@ window.NEMERE_APTS = [
     floor: 'ground', entrance: 'own', kitchen: 'own',
     baby: true, dog: true, cat: true,
     text: {
-      hu: "Vízparti hangulatú földszinti apartman tágas nappalival, amerikai konyhával és két hálószobával (mindkettőben franciaágy, a nagyobban pedig kétszemélyes pótágy lehetőséggel). A fürdőben mélyített zuhanykabin*, a fedett teraszon saját asztal várja a pihenni vágyókat.",
-      en: "A ground-floor apartment with a lakeside feel, a spacious living room, open-plan kitchen and two bedrooms (both with a double bed, and a double extra bed available in the larger one). The bathroom has a deep shower tray*, and your own table awaits on the covered terrace.",
-      de: "Ein Erdgeschoss-Apartment im Seeufer-Stil mit großem Wohnzimmer, offener Küche und zwei Schlafzimmern (beide mit Doppelbett, im größeren auf Wunsch ein zusätzliches Doppel-Zustellbett). Im Bad eine Dusche mit tiefer Duschwanne*, auf der überdachten Terrasse wartet ein eigener Tisch zum Entspannen."
+      hu: "Vízparti hangulatú földszinti apartman tágas nappalival, amerikai konyhával és két hálószobával (mindkettőben franciaágy, a nagyobban pedig egyszemélyes pótágy lehetőséggel). A fürdőben mélyített zuhanykabin*, a fedett teraszon saját asztal várja a pihenni vágyókat.",
+      en: "A ground-floor apartment with a lakeside feel, a spacious living room, open-plan kitchen and two bedrooms (both with a double bed, and a single extra bed available in the larger one). The bathroom has a deep shower tray*, and your own table awaits on the covered terrace.",
+      de: "Ein Erdgeschoss-Apartment im Seeufer-Stil mit großem Wohnzimmer, offener Küche und zwei Schlafzimmern (beide mit Doppelbett, im größeren auf Wunsch ein Einzel-Zustellbett). Im Bad eine Dusche mit tiefer Duschwanne*, auf der überdachten Terrasse wartet ein eigener Tisch zum Entspannen."
     },
     note: { hu: "* kisbaba fürdetésére alkalmas", en: "* suitable for bathing a baby", de: "* geeignet zum Baden eines Babys" },
-    beds: { hu: '2 franciaágy + pótágy', en: '2 double beds + extra bed', de: '2 Doppelbetten + Zustellbett' }
+    beds: { hu: "2 franciaágy + egyszemélyes pótágy", en: "2 double beds + single extra bed", de: "2 Doppelbetten + Einzel-Zustellbett" }
   },
   {
     id: 'apt3', letter: 'C', priceKey: 'Panoráma', photos: 12,
