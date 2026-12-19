@@ -50,7 +50,7 @@ NTAK = 'EG24094711'
 SOCIAL = '''<p class="social"><a href="https://www.facebook.com/nemereapartmans/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/nemereapartmans" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@nemereapartmans" target="_blank" rel="noopener">TikTok</a><a href="https://www.linkedin.com/company/nemereapartmans" target="_blank" rel="noopener">LinkedIn</a></p>'''
 
 
-LIVE = '--live' in sys.argv
+LIVE = '--live' in sys.argv or 'nemereapartmans.com' in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'CNAME')).read()   # élesben (.com) magától indexelhető
 DESC = {
     'impresszum.html': 'A Nemere Apartmanház (Balatonkenese) üzemeltetőjének adatai: Szeráf Pannónia Kft., elérhetőségek, NTAK-regisztrációs szám.',
     'aszf.html': 'A Nemere Apartmanház foglalási és lemondási feltételei: előleg, fizetési módok, érkezés és távozás, házirend.',

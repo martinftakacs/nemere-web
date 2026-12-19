@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.nemereapartmans.com'          # végleges domain
-LIVE = '--live' in sys.argv
+LIVE = '--live' in sys.argv or 'nemereapartmans.com' in open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'CNAME')).read()   # élesben (.com) magától indexelhető
 LANGS = {'hu': '/', 'en': '/en/', 'de': '/de/'}
 PATHS = {   # oldaltípus -> nyelv -> útvonal
     'home': LANGS,
