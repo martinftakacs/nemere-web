@@ -6,7 +6,7 @@ Nemere weboldal – nyelvi oldalak és SEO-fájlok generálása.
   python3 tools/build.py --live   # éles: indexelhető (nemereapartmans.com)
 
 Forrás: tools/template.html (magyar szöveg + data-i18n kulcsok) és assets/js/i18n.js.
-Kimenet: index.html (HU), en/index.html, de/index.html, sitemap.xml, robots.txt.
+Kimenet: főoldal, apartmanok és csoportok aloldal mindhárom nyelven, sitemap.xml, robots.txt.
 A jogi oldalakhoz (impresszum, ászf, adatkezelés) a legal_build.py tartozik.
 """
 import json, os, re, subprocess, sys, datetime, hashlib
@@ -17,11 +17,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.nemereapartmans.com'          # végleges domain
 LIVE = '--live' in sys.argv
 LANGS = {'hu': '/', 'en': '/en/', 'de': '/de/'}
+PATHS = {   # oldaltípus -> nyelv -> útvonal
+    'home': LANGS,
+    'apts': {'hu': '/apartmanok/', 'en': '/en/apartments/', 'de': '/de/apartments/'},
+    'grp': {'hu': '/csoportoknak/', 'en': '/en/groups/', 'de': '/de/gruppen/'},
+}
+OLD_SITE = None   # a régi (Google Sites) weboldal címe; ha megvan, a láblécben megjelenik a „Régi weboldalunk” link
 OG_LOCALE = {'hu': 'hu_HU', 'en': 'en_GB', 'de': 'de_DE'}
 
-I18N = json.loads(subprocess.check_output(
-    ['node', '-e', "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.NEMERE_I18N))",
-     os.path.join(ROOT, 'assets/js/i18n.js')]))
+def _node(file, var):
+    return json.loads(subprocess.check_output(
+        ['node', '-e', "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window[process.argv[2]]))",
+         os.path.join(ROOT, file), var]))
+
+
+I18N = _node('assets/js/i18n.js', 'NEMERE_I18N')
+APTS = _node('assets/js/data.js', 'NEMERE_APTS')
 
 SAME_AS = ['https://www.facebook.com/nemereapartmans/', 'https://www.instagram.com/nemereapartmans',
            'https://www.tiktok.com/@nemereapartmans', 'https://www.linkedin.com/company/nemereapartmans']
@@ -40,9 +51,10 @@ def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
-def seo_head(lang):
-    url = SITE + LANGS[lang]
-    title, desc = t(lang, 'meta_title'), t(lang, 'meta_desc')
+def seo_head(lang, kind='home'):
+    url = SITE + PATHS[kind][lang]
+    title, desc = {'home': ('meta_title', 'meta_desc'), 'apts': ('aptsp_title', 'aptsp_desc'), 'grp': ('grpp_title', 'grpp_desc')}[kind]
+    title, desc = t(lang, title), t(lang, desc)
     ld = {
         '@context': 'https://schema.org', '@type': 'LodgingBusiness', '@id': SITE + '/#szallas',
         'name': 'Nemere Apartmanház', 'alternateName': ['Nemere Apartments', 'Nemere Apartmanhaus'],
@@ -56,7 +68,19 @@ def seo_head(lang):
         'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in AMENITIES[lang]],
         'sameAs': SAME_AS,
     }
-    alt = '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + p) for l, p in LANGS.items())
+    if kind != 'home':
+        crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t(lang, 'back_home'), 'item': SITE + LANGS[lang]},
+            {'@type': 'ListItem', 'position': 2, 'name': title.split(' | ')[0], 'item': url}]}
+        ld = {'@context': 'https://schema.org', '@graph': [crumbs]}
+        if kind == 'apts':
+            for a in APTS:
+                ld['@graph'].append({
+                    '@type': 'Apartment', 'name': a['name'][lang], 'description': a['text'][lang], 'url': url + '#' + a['id'],
+                    'numberOfRooms': a['bedrooms'], 'image': SITE + photo(a, 0, 'l'),
+                    'occupancy': {'@type': 'QuantitativeValue', 'maxValue': sum(int(x) for x in re.findall(r'\d+', a['guests']))},
+                    'containedInPlace': {'@id': SITE + '/#szallas'}})
+    alt = '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % (l, SITE + p) for l, p in PATHS[kind].items())
     return '\n'.join([
         '<title>%s</title>' % esc(title),
         '<meta name="description" content="%s">' % esc(desc),
@@ -64,7 +88,7 @@ def seo_head(lang):
         '' if LIVE else '<!-- TESZTÜZEM: élesítéskor: python3 tools/build.py --live -->\n<meta name="robots" content="noindex, nofollow">',
         '<link rel="canonical" href="%s">' % url,
         alt,
-        '<link rel="alternate" hreflang="x-default" href="%s/">' % SITE,
+        '<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + PATHS[kind]['hu']),
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Nemere Apartmanház">',
         '<meta property="og:locale" content="%s">' % OG_LOCALE[lang],
@@ -79,11 +103,75 @@ def seo_head(lang):
     ]).replace('\n\n', '\n')
 
 
-def build_page(lang, template):
+def photo(a, i, size):
+    return '/assets/img/%s-%02d-%s.webp' % (a['letter'].lower(), i + 1, size)
+
+
+def apts_main(lang):
+    home = LANGS[lang]
+    stories = ''.join(
+        '<li><a href="#%s"><span class="story-img"><img src="%s" alt="" width="600" height="400" loading="eager"></span>'
+        '<span class="story-name">%s</span><span class="story-guests">%s %s</span></a></li>'
+        % (a['id'], photo(a, 0, 's'), a['name'][lang], a['guests'], t(lang, 'guests')) for a in APTS)
+    out = ['<section class="sub-hero"><div class="wrap">',
+           '<nav class="crumbs" aria-label="breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></nav>' % (home, t(lang, 'back_home'), t(lang, 'nav_apts')),
+           '<p class="kicker">%s</p><h1>%s</h1><p class="sec-lead">%s %s</p>' % (t(lang, 'apts_kicker'), t(lang, 'apts_title'), t(lang, 'apts_lead'), t(lang, 'aptsp_lead')),
+           '<ul class="stories">%s</ul></div></section>' % stories]
+    for n, a in enumerate(APTS):
+        welcome = ', '.join(t(lang, 'tag_' + k) for k in ('baby', 'dog', 'cat') if a.get(k)) or t(lang, 'tag_none')
+        rows = [(t(lang, 'dlg_bedrooms'), a['bedrooms']), (t(lang, 'dlg_beds'), a['beds'][lang]),
+                (t(lang, 'spec_floor'), t(lang, 'floor_' + a['floor'])), (t(lang, 'spec_entrance'), t(lang, 'entrance_' + a['entrance'])),
+                (t(lang, 'spec_kitchen'), t(lang, 'kitchen_' + a['kitchen'])), (t(lang, 'dlg_welcome'), welcome)]
+        specs = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
+        specs += '<div hidden><dt>%s</dt><dd data-price="%s"></dd></div>' % (t(lang, 'dlg_from'), a['priceKey'])
+        pics = ''.join('<button type="button" data-full="%s"><img src="%s" alt="%s, %d" loading="%s"></button>'
+                       % (photo(a, i, 'l'), photo(a, i, 'l'), a['name'][lang], i + 1, 'eager' if n == 0 and i < 2 else 'lazy')
+                       for i in range(a['photos']))
+        note = '<p class="fine">%s</p>' % a['note'][lang] if a.get('note') else ''
+        out.append('<section class="apt-full" id="%s"><div class="wrap apt-full-grid">'
+                   '<div class="apt-full-text"><p class="kicker">%s %s</p><h2>%s</h2><p>%s</p>%s'
+                   '<dl class="dlg-specs">%s</dl><a class="btn btn-gold" href="%s#foglalas">%s</a></div>'
+                   '<div class="apt-full-gallery gallery">%s</div></div></section>'
+                   % (a['id'], a['guests'], t(lang, 'guests'), a['name'][lang], a['text'][lang], note, specs, home, t(lang, 'dlg_cta'), pics))
+    return ''.join(out)
+
+
+GRP_PICS = [('a-02', 'alt_grp1'), ('b-02', 'alt_grp2'), ('img-1224', 'alt_g3'), ('img-6631', 'alt_w1'),
+            ('img-7710', 'alt_w3'), ('img-pingpong', 'alt_g1'), ('img-1248', 'alt_g2')]
+
+
+def grp_main(lang):
+    home = LANGS[lang]
+    lis = ''.join('<li>%s</li>' % t(lang, 'grp_%d' % i) for i in range(1, 5))
+    pics = ''.join('<button type="button" data-full="/assets/img/%s-l.webp"><img src="/assets/img/%s-l.webp" alt="%s" loading="%s"></button>'
+                   % (f, f, t(lang, k), 'eager' if i < 2 else 'lazy') for i, (f, k) in enumerate(GRP_PICS))
+    return ''.join([
+        '<section class="sub-hero"><div class="wrap">',
+        '<nav class="crumbs" aria-label="breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></nav>' % (home, t(lang, 'back_home'), t(lang, 'nav_groups')),
+        '<p class="kicker">%s</p><h1>%s</h1><p class="sec-lead">%s</p><p class="fine">%s</p></div></section>' % (t(lang, 'grp_kicker'), t(lang, 'grp_title'), t(lang, 'grp_text'), t(lang, 'grp_note')),
+        '<section class="grp-page"><div class="wrap grp-page-grid"><div class="grp-page-text">',
+        '<dl class="groups-facts"><div><dt>27</dt><dd>%s</dd></div><div><dt>%s</dt><dd>%s</dd></div></dl>' % (t(lang, 'grp_f1'), t(lang, 'grp_f2t'), t(lang, 'grp_f2')),
+        '<ul class="groups-list">%s</ul>' % lis,
+        '<div class="groups-actions"><a class="btn btn-gold" id="grpMail" href="mailto:kenese@nemereapartmans.hu">%s</a>'
+        '<a class="btn-line" href="tel:+36702587981">+36 70 258 7981</a></div></div>' % t(lang, 'grp_cta'),
+        '<div class="grp-page-gallery gallery">%s</div></div></section>' % pics])
+
+
+def build_page(lang, template, kind='home'):
     soup = BeautifulSoup(template, 'html.parser')
     soup.html['lang'] = lang
+    if kind != 'home':
+        main = soup.find('main')
+        main.clear()
+        main.append(BeautifulSoup(apts_main(lang) if kind == 'apts' else grp_main(lang), 'html.parser'))
+        soup.body['class'] = 'sub'
+        for sc in soup.find_all('script', src=True):
+            if 'kereso' in sc['src']:
+                sc.decompose()
     for el in soup.select('[data-i18n]'):
         el.string = t(lang, el['data-i18n'])
+    for el in soup.select('[data-i18n-alt]'):
+        el['alt'] = t(lang, el['data-i18n-alt'])
     for el in soup.select('[data-i18n-aria]'):
         el['aria-label'] = t(lang, el['data-i18n-aria'])
     for el in soup.select('[data-i18n-html]'):
@@ -100,11 +188,23 @@ def build_page(lang, template):
                     img['width'], img['height'] = str(im.width), str(im.height)
             except OSError:
                 pass
+    for a in soup.select('[data-page]'):
+        a['href'] = PATHS[a['data-page']][lang]
+    if kind != 'home':   # a fejléc és lábléc belső hivatkozásai a nyelvi főoldalra mutassanak
+        for a in soup.select('header a[href^="#"], footer a[href^="#"]'):
+            if not a.has_attr('data-old-site'):
+                a['href'] = LANGS[lang] + ('' if a['href'] == '#top' else a['href'])
+    for a in soup.select('[data-old-site]'):
+        if OLD_SITE:
+            a['href'] = OLD_SITE
+        else:
+            a.decompose()
     for a in soup.select('.lang a'):
+        a['href'] = PATHS[kind][a['data-lang']]
         if a['data-lang'] == lang:
             a['aria-current'] = 'page'
     html = str(soup)
-    html = html.replace('<!--SEO-->', seo_head(lang))
+    html = html.replace('<!--SEO-->', seo_head(lang, kind))
     # gyökér-abszolút útvonalak, hogy a /en/ és /de/ alól is működjön
     html = re.sub(r'(src|srcset|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html)', r'\1="/\2', html)
     return bust(html)
@@ -129,11 +229,13 @@ def write(rel, content):
 
 def main():
     template = open(os.path.join(ROOT, 'tools/template.html'), encoding='utf-8').read()
-    for lang, p in LANGS.items():
-        write(p.strip('/') + ('/' if p != '/' else '') + 'index.html', build_page(lang, template))
     today = datetime.date.today().isoformat()
-    alt = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, SITE + p) for l, p in LANGS.items())
-    urls = ['<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE + p, today, alt) for p in LANGS.values()]
+    urls = []
+    for kind, paths in PATHS.items():
+        alt = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l, SITE + p) for l, p in paths.items())
+        for lang, p in paths.items():
+            write(p.strip('/') + ('/' if p != '/' else '') + 'index.html', build_page(lang, template, kind))
+            urls.append('<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE + p, today, alt))
     urls += ['<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>' % (SITE, f, today)
              for f in ('impresszum.html', 'aszf.html', 'adatkezeles.html')]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'

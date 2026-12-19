@@ -31,7 +31,7 @@
 <link href="/assets/logo/n-goldd.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/img/favicon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/assets/css/style.css?v=5a622a0a" rel="stylesheet"/>
+<link href="/assets/css/style.css?v=88319da0" rel="stylesheet"/>
 </head>
 <body>
 <header class="top" id="top">
@@ -39,9 +39,9 @@
 <img alt="Nemere Apartmanház Balatonkenese" height="103" src="/assets/logo/kotel-white.svg" width="207"/>
 </a>
 <nav aria-label="Fő menü" class="nav" id="nav">
-<a data-i18n="nav_apts" href="#apartmanok">Apartments</a>
+<a data-i18n="nav_apts" data-page="apts" href="/de/apartments/">Apartments</a>
 <a data-i18n="nav_house" href="#haz">Das Haus</a>
-<a data-i18n="nav_groups" href="#csoportok">Gruppen</a>
+<a data-i18n="nav_groups" data-page="grp" href="/de/gruppen/">Gruppen</a>
 <a data-i18n="nav_book" href="#foglalas">Buchung</a>
 <a data-i18n="nav_area" href="#kenese">Balatonkenese</a>
 <a data-i18n="nav_contact" href="#kapcsolat">Kontakt</a>
@@ -61,7 +61,7 @@
 <section class="hero">
 <picture class="hero-img">
 <source media="(max-width: 700px)" srcset="/assets/img/hero-s.webp"/>
-<img alt="A Nemere Apartmanház kertje és a ház nyáron" fetchpriority="high" height="1800" src="/assets/img/hero-l.webp" width="1800"/>
+<img alt="Garten und Haus des Nemere Apartmanhaus im Sommer" data-i18n-alt="alt_hero" fetchpriority="high" height="1800" src="/assets/img/hero-l.webp" width="1800"/>
 </picture>
 <div class="hero-inner">
 <p class="kicker" data-i18n="hero_kicker">Am Ostufer des Balaton!</p>
@@ -88,6 +88,7 @@
 </header>
 </div>
 <div class="cards" id="cards"><!-- data.js alapján töltődik --></div>
+<p class="fine apts-hint" data-i18n="apts_hint">Klicken Sie auf ein Foto für Details und Bilder in voller Größe!</p>
 </section>
 <!-- PANORÁMA -->
 <section aria-label="Kertpanoráma" class="pano" id="pano">
@@ -95,7 +96,7 @@
 <div class="pano-track" id="panoTrack">
 <picture>
 <source media="(max-width: 700px)" srcset="/assets/img/panorama-s.webp"/>
-<img alt="Panorámakép a Nemere Apartmanház kertjéről" height="1300" id="panoImg" src="/assets/img/panorama-l.webp" width="3044"/>
+<img alt="Panorama des Gartens im Nemere Apartmanhaus" data-i18n-alt="alt_pano" height="1300" id="panoImg" src="/assets/img/panorama-l.webp" width="3044"/>
 </picture>
 </div>
 <div class="pano-cap">
@@ -117,11 +118,11 @@
 </header>
 <article class="feature feature-teal">
 <div class="feature-media gallery">
-<button data-full="/assets/img/img-6631-l.webp" type="button"><img alt="Jacuzzi a kertben" height="2400" loading="lazy" src="/assets/img/img-6631-l.webp" width="1800"/></button>
-<button data-full="/assets/img/img-5575-l.webp" type="button"><img alt="A jacuzzi nappal" height="1067" loading="lazy" src="/assets/img/img-5575-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-7710-l.webp" type="button"><img alt="Finn szauna" height="600" loading="lazy" src="/assets/img/img-7710-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-7735-l.webp" type="button"><img alt="A szauna" height="600" loading="lazy" src="/assets/img/img-7735-s.webp" width="800"/><span class="more">+1</span></button>
-<button class="more-hidden" data-full="/assets/img/img-7719-l.webp" type="button"><img alt="Szauna részlet" height="1067" loading="lazy" src="/assets/img/img-7719-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-6631-l.webp" type="button"><img alt="Whirlpool im Garten" data-i18n-alt="alt_w1" height="2400" loading="lazy" src="/assets/img/img-6631-l.webp" width="1800"/></button>
+<button data-full="/assets/img/img-5575-l.webp" type="button"><img alt="Der Whirlpool bei Tag" data-i18n-alt="alt_w2" height="1067" loading="lazy" src="/assets/img/img-5575-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-7710-l.webp" type="button"><img alt="Finnische Sauna" data-i18n-alt="alt_w3" height="600" loading="lazy" src="/assets/img/img-7710-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-7735-l.webp" type="button"><img alt="Die Sauna" data-i18n-alt="alt_w4" height="600" loading="lazy" src="/assets/img/img-7735-s.webp" width="800"/><span class="more">+1</span></button>
+<button class="more-hidden" data-full="/assets/img/img-7719-l.webp" type="button"><img alt="Sauna-Detail" data-i18n-alt="alt_w5" height="1067" loading="lazy" src="/assets/img/img-7719-s.webp" width="800"/></button>
 </div>
 <div class="feature-text">
 <span class="num">01</span>
@@ -131,11 +132,11 @@
 </article>
 <article class="feature reverse">
 <div class="feature-media gallery">
-<button data-full="/assets/img/img-1236-l.webp" type="button"><img alt="Apartman kiságyjal" height="1352" loading="lazy" src="/assets/img/img-1236-l.webp" width="1800"/></button>
-<button data-full="/assets/img/img-1238-l.webp" type="button"><img alt="Kiságy plüssállattal" height="600" loading="lazy" src="/assets/img/img-1238-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-1240-l.webp" type="button"><img alt="Utazóágy" height="1067" loading="lazy" src="/assets/img/img-1240-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-1204-l.webp" type="button"><img alt="Virágos, bekerített kert" height="600" loading="lazy" src="/assets/img/img-1204-s.webp" width="800"/><span class="more">+1</span></button>
-<button class="more-hidden" data-full="/assets/img/img-1206-l.webp" type="button"><img alt="A kert" height="600" loading="lazy" src="/assets/img/img-1206-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-1236-l.webp" type="button"><img alt="Apartment mit Kinderbett" data-i18n-alt="alt_k1" height="1352" loading="lazy" src="/assets/img/img-1236-l.webp" width="1800"/></button>
+<button data-full="/assets/img/img-1238-l.webp" type="button"><img alt="Kinderbett mit Kuscheltier" data-i18n-alt="alt_k2" height="600" loading="lazy" src="/assets/img/img-1238-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-1240-l.webp" type="button"><img alt="Reisebett" data-i18n-alt="alt_k3" height="1067" loading="lazy" src="/assets/img/img-1240-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-1204-l.webp" type="button"><img alt="Eingezäunter Blumengarten" data-i18n-alt="alt_k4" height="600" loading="lazy" src="/assets/img/img-1204-s.webp" width="800"/><span class="more">+1</span></button>
+<button class="more-hidden" data-full="/assets/img/img-1206-l.webp" type="button"><img alt="Der Garten" data-i18n-alt="alt_k5" height="600" loading="lazy" src="/assets/img/img-1206-s.webp" width="800"/></button>
 </div>
 <div class="feature-text">
 <span class="num">02</span>
@@ -145,11 +146,11 @@
 </article>
 <article class="feature">
 <div class="feature-media gallery">
-<button data-full="/assets/img/img-pingpong-l.webp" type="button"><img alt="Pingpongozás a fedett teraszon" height="2202" loading="lazy" src="/assets/img/img-pingpong-l.webp" width="1800"/></button>
-<button data-full="/assets/img/img-1248-l.webp" type="button"><img alt="Csocsóasztal" height="600" loading="lazy" src="/assets/img/img-1248-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-1224-l.webp" type="button"><img alt="Fedett terasz saját asztalokkal" height="600" loading="lazy" src="/assets/img/img-1224-s.webp" width="800"/></button>
-<button data-full="/assets/img/img-1243-l.webp" type="button"><img alt="Grillsütő" height="1067" loading="lazy" src="/assets/img/img-1243-s.webp" width="800"/><span class="more">+1</span></button>
-<button class="more-hidden" data-full="/assets/img/img-1249-l.webp" type="button"><img alt="Grillezés" height="1067" loading="lazy" src="/assets/img/img-1249-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-pingpong-l.webp" type="button"><img alt="Tischtennis auf der überdachten Terrasse" data-i18n-alt="alt_g1" height="2202" loading="lazy" src="/assets/img/img-pingpong-l.webp" width="1800"/></button>
+<button data-full="/assets/img/img-1248-l.webp" type="button"><img alt="Tischfußball" data-i18n-alt="alt_g2" height="600" loading="lazy" src="/assets/img/img-1248-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-1224-l.webp" type="button"><img alt="Überdachte Terrasse mit eigenen Tischen" data-i18n-alt="alt_g3" height="600" loading="lazy" src="/assets/img/img-1224-s.webp" width="800"/></button>
+<button data-full="/assets/img/img-1243-l.webp" type="button"><img alt="Grill" data-i18n-alt="alt_g4" height="1067" loading="lazy" src="/assets/img/img-1243-s.webp" width="800"/><span class="more">+1</span></button>
+<button class="more-hidden" data-full="/assets/img/img-1249-l.webp" type="button"><img alt="Grillen" data-i18n-alt="alt_g5" height="1067" loading="lazy" src="/assets/img/img-1249-s.webp" width="800"/></button>
 </div>
 <div class="feature-text">
 <span class="num">03</span>
@@ -163,8 +164,8 @@
 <section class="groups" id="csoportok">
 <div class="wrap groups-grid">
 <div class="groups-media">
-<img alt="Étkező a földszinti apartmanban" height="1350" loading="lazy" src="/assets/img/a-02-l.webp" width="1800"/>
-<img alt="Nappali a földszinti apartmanban" height="1350" loading="lazy" src="/assets/img/b-02-l.webp" width="1800"/>
+<img alt="Essbereich im Erdgeschoss-Apartment" data-i18n-alt="alt_grp1" height="1350" loading="lazy" src="/assets/img/a-02-l.webp" width="1800"/>
+<img alt="Wohnzimmer im Erdgeschoss-Apartment" data-i18n-alt="alt_grp2" height="1350" loading="lazy" src="/assets/img/b-02-l.webp" width="1800"/>
 </div>
 <div class="groups-text">
 <p class="kicker" data-i18n="grp_kicker">Für Gruppen</p>
@@ -182,6 +183,7 @@
 <a class="btn btn-gold" data-i18n="grp_cta" href="mailto:kenese@nemereapartmans.hu" id="grpMail">Gruppenangebot anfragen</a>
 <a class="btn-line" href="tel:+36702587981">+36 70 258 7981</a>
 </div>
+<p class="grp-more"><a data-i18n="grp_more" data-page="grp" href="/de/gruppen/">Alles über Gruppenaufenthalte →</a></p>
 </div>
 </div>
 </section>
@@ -275,32 +277,20 @@
 <a data-i18n="legal_imp" href="/impresszum.html">Impressum</a>
 <a data-i18n="legal_aszf" href="/aszf.html">AGB</a>
 <a data-i18n="legal_priv" href="/adatkezeles.html">Datenschutz</a>
+<a data-i18n="foot_about" href="#rolunk">Über uns</a>
+
 </nav>
 <span><span data-i18n="ntak">NTAK-Reg.-Nr.</span>: EG24094711 · © <span id="year">2026</span> Nemere Apartmanház · <span data-i18n="footer_rights">Alle Rechte vorbehalten.</span></span>
 </div>
 </footer>
-<!-- Apartman részletei -->
 <dialog aria-label="Képgaléria" class="lb" id="lb"><div class="lb-img"><img alt="" id="lbImg"/></div><button aria-label="Bezárás" class="lb-close" type="button">×</button><button aria-label="Előző" class="lb-prev" type="button">‹</button><button aria-label="Következő" class="lb-next" type="button">›</button><div class="lb-count" id="lbCount"></div></dialog>
-<dialog aria-labelledby="dlgTitle" class="apt-dlg" id="aptDlg">
-<button aria-label="Bezárás" class="dlg-close" data-close="" type="button">×</button>
-<div class="dlg-gallery" id="dlgGallery"></div>
-<div class="dlg-body">
-<p class="dlg-hint"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.7 4.8-1.4 1.4-4.8-4.7A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm1 2v2.5H14v2h-2.5V14h-2v-2.5H7v-2h2.5V7z"></path></svg><span data-i18n="dlg_hint">Tippen oder klicken Sie auf ein Foto, um es in voller Größe zu sehen.</span></p>
-<p class="kicker" id="dlgLetter"></p>
-<h2 id="dlgTitle"></h2>
-<p id="dlgText"></p>
-<p class="fine" hidden="" id="dlgNote"></p>
-<dl class="dlg-specs" id="dlgSpecs"></dl>
-<a class="btn btn-gold" data-close="" href="#foglalas" id="dlgCta"></a>
-</div>
-</dialog>
 <script>
   window.NEMERE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz9aayQMHqAsFGH0G2Eo6tesCPVFegflrzKk4AG9yyazov11pJ543bhajU_ZCps_3bi/exec';
   window.NEMERE_PRICES = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQATAZD2G68Cx0wNm82BfyTn9HuAYVQAlUMlSbbkm-PZaTHuEu3ZitaNUutkDKCNx4Ac-QOyyoQ5g1g/pub?output=csv';
 </script>
 <script src="/assets/js/data.js?v=86f1eae0"></script>
-<script src="/assets/js/i18n.js?v=65378848"></script>
+<script src="/assets/js/i18n.js?v=5686c8f9"></script>
 <script src="/assets/js/kereso.js?v=f7048ff2"></script>
-<script src="/assets/js/main.js?v=18df34b7"></script>
+<script src="/assets/js/main.js?v=51ae6c61"></script>
 </body>
 </html>

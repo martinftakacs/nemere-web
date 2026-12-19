@@ -471,3 +471,52 @@ mark.todo { background: #ffe58a; color: #3a2a00; padding: 1px 4px; font-size: .9
   .pano-progress { bottom: 48px; width: 70px; }
 }
 .pano-cap h2 sup { font-size: .45em; vertical-align: super; line-height: 0; margin-left: 2px; }
+
+/* ---------- Aloldalak (apartmanok, csoportok) ---------- */
+.card { text-decoration: none; }
+.apts-hint { text-align: center; margin: 26px auto 0; padding: 0 var(--pad); }
+.grp-more { margin: 22px 0 0; }
+.grp-more a { color: var(--gold-ink); font-size: 14px; letter-spacing: .04em; }
+.sub-hero { background: var(--navy); color: #fff; padding: clamp(130px, 15vw, 170px) 0 clamp(44px, 6vw, 70px); }
+.sub-hero h1 { font-size: clamp(38px, 5vw, 68px); max-width: 18ch; }
+.sub-hero h1 em { color: var(--gold-2); }
+.sub-hero .kicker { color: var(--gold-2); }
+.sub-hero .sec-lead { color: rgba(255, 255, 255, .8); max-width: 680px; }
+.sub-hero .fine { color: rgba(255, 255, 255, .6); }
+.crumbs { display: flex; gap: 10px; font-size: 13px; color: rgba(255, 255, 255, .6); margin: 0 0 28px; }
+.crumbs a { color: rgba(255, 255, 255, .85); }
+.stories { list-style: none; display: flex; gap: clamp(14px, 2.4vw, 34px); margin: 40px 0 0; padding: 4px 2px 8px; overflow-x: auto; scrollbar-width: none; }
+.stories::-webkit-scrollbar { display: none; }
+.stories a { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #fff; width: 104px; text-align: center; }
+.story-img { width: 88px; height: 88px; border-radius: 50%; padding: 3px; border: 2px solid var(--gold); transition: border-color .2s, transform .2s; }
+.story-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.stories a:hover .story-img, .stories a:focus-visible .story-img { border-color: var(--gold-2); transform: translateY(-2px); }
+.story-name { font-size: 14px; line-height: 1.25; }
+.story-guests { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.apt-full { padding: clamp(56px, 8vw, 110px) 0; scroll-margin-top: 60px; background: var(--beige); }
+.apt-full:nth-of-type(odd) { background: var(--sand); }
+.apt-full-grid, .grp-page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.apt-full-text { position: sticky; top: 100px; }
+.apt-full h2 { font-size: clamp(34px, 4vw, 52px); margin-bottom: 18px; }
+.apt-full-text > p:not(.kicker):not(.fine) { color: var(--muted); }
+.apt-full .dlg-specs, .apt-full-text .btn { margin-top: 24px; }
+.apt-full .dlg-specs { margin-bottom: 0; }
+.apt-full .dlg-specs div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(12, 23, 51, .14); font-size: 15px; }
+.apt-full .dlg-specs dt { color: var(--muted); }
+.apt-full .dlg-specs dd { margin: 0; }
+.apt-full-gallery, .grp-page-gallery { grid-template-columns: repeat(2, 1fr); }
+.apt-full-gallery button img, .grp-page-gallery button img { aspect-ratio: 3 / 2; }
+.grp-page { padding: clamp(56px, 8vw, 110px) 0; background: var(--beige); }
+.grp-page .groups-facts { margin-top: 0; }
+@media (max-width: 900px) {
+  .apt-full-grid, .grp-page-grid { grid-template-columns: 1fr; }
+  .apt-full-text { position: static; }
+  .apt-full .dlg-specs div { grid-template-columns: 8.5em 1fr; }
+}
+@media (max-width: 560px) {
+  .apt-full-gallery, .grp-page-gallery { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .story-img { width: 72px; height: 72px; }
+  .stories a { width: 84px; }
+  .story-name { font-size: 13px; }
+}
+.apt-full .dlg-specs div[hidden] { display: none; }

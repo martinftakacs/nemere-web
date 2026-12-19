@@ -39,71 +39,17 @@
       '<div><dt>' + t('spec_kitchen') + '</dt><dd>' + t('kitchen_' + a.kitchen) + '</dd></div></dl>';
   }
 
+  var APTS_PAGE = { hu: '/apartmanok/', en: '/en/apartments/', de: '/de/apartments/' };
   function renderCards() {
     var box = document.getElementById('cards');
-    box.innerHTML = APTS.map(function (a, i) {
-      return '<button class="card" type="button" data-apt="' + i + '">' +
+    if (!box) return;
+    box.innerHTML = APTS.map(function (a) {
+      return '<a class="card" href="' + APTS_PAGE[lang] + '#' + a.id + '">' +
         '<div class="card-photo"><img src="' + photo(a, 0, 's') + '" alt="' + a.name[lang] + '" loading="lazy"></div>' +
         '<div class="card-body"><h3>' + a.name[lang] + '</h3><span class="card-guests">' + a.guests + ' ' + t('guests') + '</span>' +
-        specsHtml(a) + '<span class="card-more">' + t('card_more') + '</span></div></button>';
+        specsHtml(a) + '<span class="card-more">' + t('card_more') + '</span></div></a>';
     }).join('');
-    box.querySelectorAll('[data-apt]').forEach(function (b) {
-      b.addEventListener('click', function () { openApt(Number(b.getAttribute('data-apt'))); });
-    });
   }
-
-  /* ---------------- Részletek ablak ---------------- */
-  var dlg = document.getElementById('aptDlg');
-  var openIdx = -1;
-  function openApt(i) {
-    var a = APTS[i]; openIdx = i;
-    if (typeof needPrices === 'function') needPrices();
-    var g = document.getElementById('dlgGallery');
-    var imgs = '';
-    for (var n = 0; n < a.photos; n++) imgs += '<img src="' + photo(a, n, 'l') + '" alt="' + a.name[lang] + ', ' + (n + 1) + '" loading="' + (n ? 'lazy' : 'eager') + '">';
-    g.innerHTML = imgs;
-    g.querySelectorAll('img').forEach(function (im, k) { im.addEventListener('click', function () { openLightbox([].map.call(g.querySelectorAll('img'), function (x) { return { src: x.src, alt: x.alt }; }), k); }); });
-    var media = g.parentNode.querySelector('.dlg-media');
-    if (!media) {
-      media = document.createElement('div'); media.className = 'dlg-media';
-      g.parentNode.insertBefore(media, g); media.appendChild(g);
-      media.insertAdjacentHTML('beforeend', '<button class="dlg-nav" data-d="-1" style="left:12px" aria-label="‹">‹</button>' +
-        '<button class="dlg-nav" data-d="1" style="right:12px" aria-label="›">›</button><span class="dlg-count"></span>');
-      media.querySelectorAll('.dlg-nav').forEach(function (b) {
-        b.onclick = function () { g.scrollBy({ left: Number(b.getAttribute('data-d')) * g.clientWidth, behavior: 'smooth' }); };
-      });
-      g.addEventListener('scroll', function () { updateCount(g, media); }, { passive: true });
-    }
-    g.scrollLeft = 0; updateCount(g, media);
-
-    document.getElementById('dlgLetter').textContent = a.guests + ' ' + t('guests');
-    document.getElementById('dlgTitle').textContent = a.name[lang];
-    document.getElementById('dlgText').textContent = a.text[lang];
-    var dn = document.getElementById('dlgNote'); dn.textContent = a.note ? a.note[lang] : ''; dn.hidden = !a.note;
-    var welcome = [a.baby && t('tag_baby'), a.dog && t('tag_dog'), a.cat && t('tag_cat')].filter(Boolean).join(', ') || t('tag_none');
-    var price = prices[a.priceKey];
-    document.getElementById('dlgSpecs').innerHTML =
-      '<div><dt>' + t('dlg_bedrooms') + '</dt><dd>' + a.bedrooms + '</dd></div>' +
-      '<div><dt>' + t('dlg_beds') + '</dt><dd>' + a.beds[lang] + '</dd></div>' +
-      '<div><dt>' + t('spec_floor') + '</dt><dd>' + t('floor_' + a.floor) + '</dd></div>' +
-      '<div><dt>' + t('spec_entrance') + '</dt><dd>' + t('entrance_' + a.entrance) + '</dd></div>' +
-      '<div><dt>' + t('spec_kitchen') + '</dt><dd>' + t('kitchen_' + a.kitchen) + '</dd></div>' +
-      '<div><dt>' + t('dlg_welcome') + '</dt><dd>' + welcome + '</dd></div>' +
-      (price ? '<div><dt>' + t('dlg_from') + '</dt><dd>' + price.toLocaleString(lang === 'hu' ? 'hu-HU' : lang === 'de' ? 'de-DE' : 'en-GB') + ' Ft ' + t('per_night') + '</dd></div>' : '');
-    document.getElementById('dlgCta').textContent = t('dlg_cta');
-    dlg.querySelector('.dlg-close').setAttribute('aria-label', t('dlg_close'));
-    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
-    document.body.style.overflow = 'hidden';
-  }
-  function updateCount(g, media) {
-    var n = g.children.length, i = Math.round(g.scrollLeft / (g.clientWidth || 1)) + 1;
-    media.querySelector('.dlg-count').textContent = i + ' / ' + n;
-  }
-  function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  dlg.addEventListener('close', function () { document.body.style.overflow = ''; });
-  dlg.addEventListener('click', function (e) {
-    if (e.target === dlg || e.target.closest('[data-close]')) closeDlg();
-  });
 
   /* ---------------- Árak a táblázatból („-tól” ár) ---------------- */
   function loadPrices() {
@@ -114,7 +60,10 @@
         var vals = c.slice(3, 8).map(function (v) { return parseInt(String(v).replace(/\D/g, ''), 10) || 0; }).filter(Boolean);
         if (name && vals.length) prices[name] = Math.min.apply(null, vals);
       });
-      if (dlg.open && openIdx > -1 && !lbIsOpen()) openApt(openIdx);   // ha közben nyitva van az ablak, frissüljön az ár
+      document.querySelectorAll('[data-price]').forEach(function (el) {   // „-tól” ár az apartmanok oldalán
+        var v = prices[el.getAttribute('data-price')];
+        if (v) { el.textContent = v.toLocaleString(lang === 'hu' ? 'hu-HU' : lang === 'de' ? 'de-DE' : 'en-GB') + ' Ft ' + t('per_night'); el.closest('[hidden]') && el.closest('[hidden]').removeAttribute('hidden'); }
+      });
     }).catch(function () {});
   }
 
@@ -198,9 +147,8 @@
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
     document.body.style.overflow = 'hidden';
   }
-  function lbIsOpen() { return lb.open; }
   function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
-  lb.addEventListener('close', function () { if (!dlg.open) document.body.style.overflow = ''; lbImg.removeAttribute('src'); });
+  lb.addEventListener('close', function () { document.body.style.overflow = ''; lbImg.removeAttribute('src'); });
   lb.querySelector('.lb-close').onclick = closeLb;
   lb.querySelector('.lb-prev').onclick = function () { lbShow(lbI - 1); };
   lb.querySelector('.lb-next').onclick = function () { lbShow(lbI + 1); };
@@ -241,7 +189,9 @@
   if (cue) cue.addEventListener('click', function () {
     window.scrollBy({ top: Math.round(window.innerHeight * 0.9), behavior: 'smooth' });
   });
-  var pano = document.getElementById('pano'), track = document.getElementById('panoTrack'),
+  var pano = document.getElementById('pano'), panoScroll = null;
+  if (pano) {
+  var track = document.getElementById('panoTrack'),
     pimg = document.getElementById('panoImg'), bar = document.getElementById('panoBar');
   var pan = 0, run = 0, lastW = 0, stableH = 0;
 
@@ -282,14 +232,17 @@
     pano.classList.toggle('moving', p > 0.04 && p < 0.97);
   }
 
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { onScrollHeader(); onScrollPano(); ticking = false; });
-  }, { passive: true });
   window.addEventListener('resize', function () { layoutPano(false); });
   window.addEventListener('orientationchange', function () { setTimeout(function () { layoutPano(true); }, 300); });
   if (pimg.complete) layoutPano(true); else pimg.addEventListener('load', function () { layoutPano(true); });
+
+    panoScroll = onScrollPano;
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { onScrollHeader(); if (panoScroll) panoScroll(); ticking = false; });
+  }, { passive: true });
 
   /* ---------------- Indítás ---------------- */
   document.getElementById('year').textContent = new Date().getFullYear();

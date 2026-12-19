@@ -19,9 +19,9 @@
     <img src="assets/logo/kotel-white.svg" alt="Nemere Apartmanház Balatonkenese" width="207" height="103">
   </a>
   <nav class="nav" id="nav" aria-label="Fő menü">
-    <a href="#apartmanok" data-i18n="nav_apts">Apartmanok</a>
+    <a href="#apartmanok" data-page="apts" data-i18n="nav_apts">Apartmanok</a>
     <a href="#haz" data-i18n="nav_house">A ház</a>
-    <a href="#csoportok" data-i18n="nav_groups">Csoportoknak</a>
+    <a href="#csoportok" data-page="grp" data-i18n="nav_groups">Csoportoknak</a>
     <a href="#foglalas" data-i18n="nav_book">Foglalás</a>
     <a href="#kenese" data-i18n="nav_area">Balatonkenese</a>
     <a href="#kapcsolat" data-i18n="nav_contact">Kapcsolat</a>
@@ -42,7 +42,7 @@
   <section class="hero">
     <picture class="hero-img">
       <source media="(max-width: 700px)" srcset="assets/img/hero-s.webp">
-      <img src="assets/img/hero-l.webp" alt="A Nemere Apartmanház kertje és a ház nyáron" fetchpriority="high">
+      <img src="assets/img/hero-l.webp" alt="A Nemere Apartmanház kertje és a ház nyáron" data-i18n-alt="alt_hero" fetchpriority="high">
     </picture>
     <div class="hero-inner">
       <p class="kicker" data-i18n="hero_kicker">Balatonkenese · a Balaton keleti kapuja</p>
@@ -70,6 +70,7 @@
       </header>
     </div>
     <div class="cards" id="cards"><!-- data.js alapján töltődik --></div>
+    <p class="fine apts-hint" data-i18n="apts_hint"></p>
   </section>
 
   <!-- PANORÁMA -->
@@ -78,7 +79,7 @@
       <div class="pano-track" id="panoTrack">
         <picture>
           <source media="(max-width: 700px)" srcset="assets/img/panorama-s.webp">
-          <img src="assets/img/panorama-l.webp" alt="Panorámakép a Nemere Apartmanház kertjéről" id="panoImg">
+          <img src="assets/img/panorama-l.webp" alt="Panorámakép a Nemere Apartmanház kertjéről" data-i18n-alt="alt_pano" id="panoImg">
         </picture>
       </div>
       <div class="pano-cap">
@@ -102,11 +103,11 @@
 
       <article class="feature feature-teal">
         <div class="feature-media gallery">
-          <button type="button" data-full="assets/img/img-6631-l.webp"><img src="assets/img/img-6631-l.webp" alt="Jacuzzi a kertben" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-5575-l.webp"><img src="assets/img/img-5575-s.webp" alt="A jacuzzi nappal" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-7710-l.webp"><img src="assets/img/img-7710-s.webp" alt="Finn szauna" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-7735-l.webp"><img src="assets/img/img-7735-s.webp" alt="A szauna" loading="lazy"><span class="more">+1</span></button>
-          <button type="button" class="more-hidden" data-full="assets/img/img-7719-l.webp"><img src="assets/img/img-7719-s.webp" alt="Szauna részlet" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-6631-l.webp"><img src="assets/img/img-6631-l.webp" alt="Jacuzzi a kertben" data-i18n-alt="alt_w1" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-5575-l.webp"><img src="assets/img/img-5575-s.webp" alt="A jacuzzi nappal" data-i18n-alt="alt_w2" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-7710-l.webp"><img src="assets/img/img-7710-s.webp" alt="Finn szauna" data-i18n-alt="alt_w3" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-7735-l.webp"><img src="assets/img/img-7735-s.webp" alt="A szauna" data-i18n-alt="alt_w4" loading="lazy"><span class="more">+1</span></button>
+          <button type="button" class="more-hidden" data-full="assets/img/img-7719-l.webp"><img src="assets/img/img-7719-s.webp" alt="Szauna részlet" data-i18n-alt="alt_w5" loading="lazy"></button>
         </div>
         <div class="feature-text">
           <span class="num">01</span>
@@ -117,11 +118,11 @@
 
       <article class="feature reverse">
         <div class="feature-media gallery">
-          <button type="button" data-full="assets/img/img-1236-l.webp"><img src="assets/img/img-1236-l.webp" alt="Apartman kiságyjal" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1238-l.webp"><img src="assets/img/img-1238-s.webp" alt="Kiságy plüssállattal" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1240-l.webp"><img src="assets/img/img-1240-s.webp" alt="Utazóágy" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1204-l.webp"><img src="assets/img/img-1204-s.webp" alt="Virágos, bekerített kert" loading="lazy"><span class="more">+1</span></button>
-          <button type="button" class="more-hidden" data-full="assets/img/img-1206-l.webp"><img src="assets/img/img-1206-s.webp" alt="A kert" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1236-l.webp"><img src="assets/img/img-1236-l.webp" alt="Apartman kiságyjal" data-i18n-alt="alt_k1" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1238-l.webp"><img src="assets/img/img-1238-s.webp" alt="Kiságy plüssállattal" data-i18n-alt="alt_k2" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1240-l.webp"><img src="assets/img/img-1240-s.webp" alt="Utazóágy" data-i18n-alt="alt_k3" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1204-l.webp"><img src="assets/img/img-1204-s.webp" alt="Virágos, bekerített kert" data-i18n-alt="alt_k4" loading="lazy"><span class="more">+1</span></button>
+          <button type="button" class="more-hidden" data-full="assets/img/img-1206-l.webp"><img src="assets/img/img-1206-s.webp" alt="A kert" data-i18n-alt="alt_k5" loading="lazy"></button>
         </div>
         <div class="feature-text">
           <span class="num">02</span>
@@ -132,11 +133,11 @@
 
       <article class="feature">
         <div class="feature-media gallery">
-          <button type="button" data-full="assets/img/img-pingpong-l.webp"><img src="assets/img/img-pingpong-l.webp" alt="Pingpongozás a fedett teraszon" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1248-l.webp"><img src="assets/img/img-1248-s.webp" alt="Csocsóasztal" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1224-l.webp"><img src="assets/img/img-1224-s.webp" alt="Fedett terasz saját asztalokkal" loading="lazy"></button>
-          <button type="button" data-full="assets/img/img-1243-l.webp"><img src="assets/img/img-1243-s.webp" alt="Grillsütő" loading="lazy"><span class="more">+1</span></button>
-          <button type="button" class="more-hidden" data-full="assets/img/img-1249-l.webp"><img src="assets/img/img-1249-s.webp" alt="Grillezés" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-pingpong-l.webp"><img src="assets/img/img-pingpong-l.webp" alt="Pingpongozás a fedett teraszon" data-i18n-alt="alt_g1" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1248-l.webp"><img src="assets/img/img-1248-s.webp" alt="Csocsóasztal" data-i18n-alt="alt_g2" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1224-l.webp"><img src="assets/img/img-1224-s.webp" alt="Fedett terasz saját asztalokkal" data-i18n-alt="alt_g3" loading="lazy"></button>
+          <button type="button" data-full="assets/img/img-1243-l.webp"><img src="assets/img/img-1243-s.webp" alt="Grillsütő" data-i18n-alt="alt_g4" loading="lazy"><span class="more">+1</span></button>
+          <button type="button" class="more-hidden" data-full="assets/img/img-1249-l.webp"><img src="assets/img/img-1249-s.webp" alt="Grillezés" data-i18n-alt="alt_g5" loading="lazy"></button>
         </div>
         <div class="feature-text">
           <span class="num">03</span>
@@ -151,8 +152,8 @@
   <section class="groups" id="csoportok">
     <div class="wrap groups-grid">
       <div class="groups-media">
-        <img src="assets/img/a-02-l.webp" alt="Étkező a földszinti apartmanban" loading="lazy">
-        <img src="assets/img/b-02-l.webp" alt="Nappali a földszinti apartmanban" loading="lazy">
+        <img src="assets/img/a-02-l.webp" alt="Étkező a földszinti apartmanban" data-i18n-alt="alt_grp1" loading="lazy">
+        <img src="assets/img/b-02-l.webp" alt="Nappali a földszinti apartmanban" data-i18n-alt="alt_grp2" loading="lazy">
       </div>
       <div class="groups-text">
         <p class="kicker" data-i18n="grp_kicker">Csoportoknak</p>
@@ -170,6 +171,7 @@
           <a class="btn btn-gold" id="grpMail" href="mailto:kenese@nemereapartmans.hu" data-i18n="grp_cta">Csoportos ajánlatot kérek</a>
           <a class="btn-line" href="tel:+36702587981">+36 70 258 7981</a>
         </div>
+        <p class="grp-more"><a href="#csoportok" data-page="grp" data-i18n="grp_more"></a></p>
       </div>
     </div>
   </section>
@@ -269,27 +271,14 @@
       <a href="impresszum.html" data-i18n="legal_imp">Impresszum</a>
       <a href="aszf.html" data-i18n="legal_aszf">ÁSZF</a>
       <a href="adatkezeles.html" data-i18n="legal_priv">Adatkezelési tájékoztató</a>
+      <a href="#rolunk" data-i18n="foot_about">Rólunk</a>
+      <a href="#" data-old-site target="_blank" rel="noopener" data-i18n="foot_old">Régi weboldalunk</a>
     </nav>
     <span><span data-i18n="ntak">NTAK reg. szám</span>: EG24094711 · © <span id="year">2026</span> Nemere Apartmanház · <span data-i18n="footer_rights">Minden jog fenntartva.</span></span>
   </div>
 </footer>
 
-<!-- Apartman részletei -->
 <dialog class="lb" id="lb" aria-label="Képgaléria"><div class="lb-img"><img id="lbImg" alt=""></div><button type="button" class="lb-close" aria-label="Bezárás">×</button><button type="button" class="lb-prev" aria-label="Előző">‹</button><button type="button" class="lb-next" aria-label="Következő">›</button><div class="lb-count" id="lbCount"></div></dialog>
-<dialog class="apt-dlg" id="aptDlg" aria-labelledby="dlgTitle">
-  <button class="dlg-close" type="button" data-close aria-label="Bezárás">×</button>
-  <div class="dlg-gallery" id="dlgGallery"></div>
-  <div class="dlg-body">
-    <p class="dlg-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.7 4.8-1.4 1.4-4.8-4.7A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm1 2v2.5H14v2h-2.5V14h-2v-2.5H7v-2h2.5V7z"/></svg><span data-i18n="dlg_hint">Kattints a képre, és teljes méretben megnézheted a fotókat.</span></p>
-    <p class="kicker" id="dlgLetter"></p>
-    <h2 id="dlgTitle"></h2>
-    <p id="dlgText"></p>
-          <p class="fine" id="dlgNote" hidden></p>
-    <dl class="dlg-specs" id="dlgSpecs"></dl>
-    <a class="btn btn-gold" href="#foglalas" data-close id="dlgCta"></a>
-  </div>
-</dialog>
-
 <script>
   window.NEMERE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz9aayQMHqAsFGH0G2Eo6tesCPVFegflrzKk4AG9yyazov11pJ543bhajU_ZCps_3bi/exec';
   window.NEMERE_PRICES = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQATAZD2G68Cx0wNm82BfyTn9HuAYVQAlUMlSbbkm-PZaTHuEu3ZitaNUutkDKCNx4Ac-QOyyoQ5g1g/pub?output=csv';
