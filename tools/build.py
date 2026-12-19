@@ -160,12 +160,12 @@ def grp_main(lang):
 
 
 GUEST_RESTAURANTS = [
-    {'name': 'Nike étterem', 'town': 'Balatonfűzfő', 'links': [('web', 'https://nikeétterem.hu', 'nikeétterem.hu')],
-     'phones': [('mobile', '+36 20 952 1768'), ('landline', '+36 88 586 155')]},
     {'name': 'Kenese Bistro Bringatanya', 'town': 'Balatonkenese', 'links': [('fb', 'https://www.facebook.com/kenesebistro/', 'Facebook')],
      'phones': [('phone', '+36 30 455 0598')]},
     {'name': 'Bringa Pizza Balatonkenese', 'town': 'Balatonkenese', 'links': [('fb', 'https://www.facebook.com/people/Bringa-Pizza-Balatonkenese/61590627742049/', 'Facebook')],
      'phones': [('phone', '+36 20 299 9277')]},
+    {'name': 'Nike étterem', 'town': 'Balatonfűzfő', 'links': [('web', 'https://nikeétterem.hu', 'nikeétterem.hu')],
+     'phones': [('mobile', '+36 20 952 1768'), ('landline', '+36 88 586 155')]}
 ]
 NAV_LINKS = [('Google Maps', 'https://maps.app.goo.gl/N2wvhYW5vLNQtxCt8'),
              ('Waze', 'https://ul.waze.com/ul?place=ChIJFeQBcmuTaUcRgkZudwma7Rs&ll=47.03509390%2C18.11223230&navigate=yes'),
