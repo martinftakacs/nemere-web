@@ -227,6 +227,43 @@ def write(rel, content):
         f.write(content)
 
 
+# A régi (Google Sites) oldal címei, amelyeket a Google még ismer: ezekről az új oldal megfelelő részére irányítunk.
+OLD_REDIRECTS = {
+    'apartmanház': '/', 'balatoni-apartmanjaink': '/apartmanok/', 'arak': '/apartmanok/',
+    'foglaltsag': '/#foglalas', 'vendeg': '/', 'balatonkenese': '/#kenese',
+}
+
+
+def redirect_page(target):
+    url = SITE + target
+    return ('<!DOCTYPE html>\n<html lang="hu"><head><meta charset="utf-8">'
+            '<title>Nemere Apartmanház</title><meta name="robots" content="noindex">'
+            '<link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s">'
+            '<script>location.replace(%s)</script></head>'
+            '<body><p><a href="%s">Nemere Apartmanház</a></p></body></html>\n' % (url, target, json.dumps(target), target))
+
+
+def page_404():
+    return '''<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Az oldal nem található | Nemere Apartmanház</title><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo/n-goldd.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Brygada 1918';src:url(/assets/fonts/brygada-1918-latin-wght-normal.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:Jost;src:url(/assets/fonts/jost-latin-wght-normal.woff2) format('woff2');font-weight:300 700}
+body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#0c1733;color:#fff;font:400 17px/1.6 Jost,sans-serif;text-align:center;padding:24px}
+img{width:220px;height:auto;margin:0 auto 28px;display:block}h1{font:400 clamp(30px,5vw,46px)/1.15 'Brygada 1918',Georgia,serif;margin:0 0 14px}
+p{color:rgba(255,255,255,.75);margin:0 0 6px}a{color:#d6bd8a}nav{margin-top:26px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+</style></head><body><main>
+<img src="/assets/logo/kotel-white.svg" alt="Nemere Apartmanház Balatonkenese">
+<h1>Ez az oldal nem található</h1>
+<p>Lehet, hogy elköltözött: megújult a weboldalunk.</p>
+<p lang="en">This page could not be found. <span lang="de">Diese Seite wurde nicht gefunden.</span></p>
+<nav><a href="/">Főoldal</a><a href="/apartmanok/">Apartmanok</a><a href="/#foglalas">Foglalás</a><a href="/en/">English</a><a href="/de/">Deutsch</a></nav>
+</main></body></html>
+'''
+
+
 def main():
     template = open(os.path.join(ROOT, 'tools/template.html'), encoding='utf-8').read()
     today = datetime.date.today().isoformat()
@@ -241,6 +278,9 @@ def main():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + '\n'.join(urls) + '\n</urlset>\n')
+    for old, target in OLD_REDIRECTS.items():
+        write(old + '/index.html', redirect_page(target))
+    write('404.html', page_404())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     print('kész:', 'ÉLES' if LIVE else 'tesztüzem (noindex)', '|', ', '.join(LANGS))
 
