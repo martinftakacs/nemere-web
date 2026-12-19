@@ -22,7 +22,7 @@ PATHS = {   # oldaltípus -> nyelv -> útvonal
     'apts': {'hu': '/apartmanok/', 'en': '/en/apartments/', 'de': '/de/apartments/'},
     'grp': {'hu': '/csoportoknak/', 'en': '/en/groups/', 'de': '/de/gruppen/'},
 }
-OLD_SITE = None   # a régi (Google Sites) weboldal címe; ha megvan, a láblécben megjelenik a „Régi weboldalunk” link
+OLD_SITE = 'https://sites.google.com/view/nemere'   # a régi (Google Sites) weboldal címe; ha megvan, a láblécben megjelenik a „Régi weboldalunk” link
 OG_LOCALE = {'hu': 'hu_HU', 'en': 'en_GB', 'de': 'de_DE'}
 
 def _node(file, var):
