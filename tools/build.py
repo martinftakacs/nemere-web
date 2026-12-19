@@ -106,7 +106,7 @@ def build_page(lang, template):
     html = str(soup)
     html = html.replace('<!--SEO-->', seo_head(lang))
     # gyökér-abszolút útvonalak, hogy a /en/ és /de/ alól is működjön
-    html = re.sub(r'(src|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html)', r'\1="/\2', html)
+    html = re.sub(r'(src|srcset|href|data-full)="(assets/|impresszum\.html|aszf\.html|adatkezeles\.html)', r'\1="/\2', html)
     return bust(html)
 
 

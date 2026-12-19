@@ -79,6 +79,7 @@
     document.getElementById('dlgLetter').textContent = a.guests + ' ' + t('guests');
     document.getElementById('dlgTitle').textContent = a.name[lang];
     document.getElementById('dlgText').textContent = a.text[lang];
+    var dn = document.getElementById('dlgNote'); dn.textContent = a.note ? a.note[lang] : ''; dn.hidden = !a.note;
     var welcome = [a.baby && t('tag_baby'), a.dog && t('tag_dog'), a.cat && t('tag_cat')].filter(Boolean).join(', ') || t('tag_none');
     var price = prices[a.priceKey];
     document.getElementById('dlgSpecs').innerHTML =
