@@ -97,9 +97,9 @@ def seo_head(lang, kind='home'):
         '<meta property="og:url" content="%s">' % url,
         '<meta property="og:title" content="%s">' % esc(title),
         '<meta property="og:description" content="%s">' % esc(desc),
-        '<meta property="og:image" content="%s/assets/img/hero-l.jpg">' % SITE,
-        '<meta property="og:image:width" content="1800">',
-        '<meta property="og:image:height" content="1200">',
+        '<meta property="og:image" content="%s/assets/img/og-1200x630.jpg">' % SITE,
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False),
     ]).replace('\n\n', '\n')

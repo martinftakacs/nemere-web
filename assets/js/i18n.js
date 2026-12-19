@@ -110,7 +110,7 @@ window.NEMERE_I18N = {
   },
   de: {
     meta_title: 'Nemere Apartmanhaus | Ferienwohnungen in Balatonkenese',
-    meta_desc: 'Fünf gemütliche Ferienwohnungen, ganzjährig geöffnet, im Zentrum von Balatonkenese, wenige Gehminuten vom Plattensee. Whirlpool, Sauna, auch für Gruppen. Buchen Sie bei uns ohne Zusatzkosten!',
+    meta_desc: 'Fünf gemütliche Ferienwohnungen im Zentrum von Balatonkenese, ganzjährig geöffnet, nahe am Ufer. Whirlpool, Sauna, auch für Gruppen. Ohne Zusatzkosten buchen!',
     rev_note: 'Ausgewählt aus echten Gästebewertungen (Google, Booking.com, Szallas.hu, E-Mail); jede Bewertung stammt von einem Gast, der bei uns übernachtet hat.',
     book_terms: '20 % Anzahlung bei Buchung · Storno mehr als 7 Tage vorher: nur die Anzahlung, innerhalb von 7 Tagen: 50 % · Preise inkl. Kurtaxe ·',
     book_terms_link: 'Buchungsbedingungen (auf Ungarisch)',
