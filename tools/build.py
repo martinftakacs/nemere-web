@@ -234,6 +234,50 @@ def guest_main(lang):
         '</div></section>'])
 
 
+# Valós vendégértékelések (frissítsd, ha változnak) – az oldalon és az llms.txt-ben is ezek jelennek meg
+RATINGS_DATE = '2026-12'
+RATINGS = [('Google', '4,9 / 5', 46), ('Booking.com', '9,1 / 10', 32), ('Szallas.hu', '9,7 / 10', 14)]
+
+
+def ratings_html(lang):
+    unit = {'hu': 'értékelés', 'en': 'reviews', 'de': 'Bewertungen'}[lang]
+    items = ''.join('<span><strong>%s</strong> %s <small>(%d %s)</small></span>' % (n, sc.replace(',', '.') if lang == 'en' else sc, c, unit)
+                       for n, sc, c in RATINGS)
+    return '<span class="ratings-label">%s:</span> %s' % (t(lang, 'ratings_label'), items)
+
+
+def llms_txt():
+    r = '; '.join('%s %s (%d reviews)' % (n, sc.replace(',', '.'), c) for n, sc, c in RATINGS)
+    rh = '; '.join('%s %s (%d értékelés)' % (n, sc, c) for n, sc, c in RATINGS)
+    return """# Nemere Apartmanház (Nemere Apartments), Balatonkenese, Hungary
+
+> Family-run holiday apartment house with five self-catering apartments (11 bedrooms, up to 27 guests with extra beds) in the centre of Balatonkenese, on the eastern shore of Lake Balaton, two streets from the lake. Open all year. Garden jacuzzi and Finnish sauna for guests. Book directly with the owners, with no booking-site fees.
+
+## Key facts
+- Address: Széchenyi István u. 28., 8174 Balatonkenese, Hungary
+- Phone (bookings): +36 70 258 7981 · Reception for staying guests: +36 70 501 2901 · E-mail: kenese@nemereapartmans.hu
+- Website: %(site)s/ (Hungarian), %(site)s/en/ (English), %(site)s/de/ (German)
+- Apartments: Family Apartment (4+2, ground floor, step-free), Sailor's Apartment (4+1, ground floor), Panorama Apartment (6+2, upstairs, balcony with a lake glimpse), Friends' Apartment (4, attic), Cottage Apartment (4, separate cottage). Every apartment has its own bathroom, air conditioning, TV and Wi-Fi.
+- Wellness: outdoor jacuzzi with mood lighting and music (summer evenings) and a Finnish sauna (ideal in winter).
+- Garden: covered terraces with a table for each apartment, table tennis, table football, charcoal grill, two large cauldrons for outdoor cooking, enclosed garden with fairy-tale and animal figures.
+- Families: cot, high chair, toys, enclosed garden. Pets: welcome in selected apartments (dogs and/or cats).
+- Groups: up to 27 people all year; outside the summer season two ground-floor apartments open into one shared room for meals and evenings.
+- Check-in from 14:00, check-out by 10:00. Parking on the street or in the courtyard, depending on occupancy.
+- Guest ratings (as of %(date)s): %(r)s.
+- Nearby: beach, marina, bakery and restaurants within walking distance; Soós Hill lookout, the high loess bank and the Tatar Holes; the Balaton cycle route passes through town. Balatonalmádi, Balatonfüred and Siófok are a short drive away; Budapest is about an hour by car.
+
+## Pages
+- [Apartments with photos, beds and prices](%(site)s/apartmanok/): all five apartments in detail
+- [Group stays](%(site)s/csoportoknak/): groups of up to 27 people
+- [Information for guests](%(site)s/vendeg/): reception, directions, food delivery
+- [Booking and availability](%(site)s/#foglalas): live availability calendar, direct booking
+- [English site](%(site)s/en/) · [German site](%(site)s/de/)
+
+## Magyarul
+Családi üzemeltetésű apartmanház Balatonkenese központjában, a Balaton keleti partján, két utcányira a tótól. Öt apartman, 11 hálószoba, pótágyakkal akár 27 fő. Egész évben nyitva. Jacuzzi és finn szauna a vendégeknek. Közvetlen foglalás plusz költségek nélkül: +36 70 258 7981, kenese@nemereapartmans.hu. Vendégértékelések (%(date)s): %(rh)s.
+""" % {'site': SITE, 'date': RATINGS_DATE, 'r': r, 'rh': rh}
+
+
 def build_page(lang, template, kind='home'):
     soup = BeautifulSoup(template, 'html.parser')
     soup.html['lang'] = lang
@@ -265,6 +309,9 @@ def build_page(lang, template, kind='home'):
                     img['width'], img['height'] = str(im.width), str(im.height)
             except OSError:
                 pass
+    for el in soup.select('[data-ratings]'):
+        el.clear()
+        el.append(BeautifulSoup(ratings_html(lang), 'html.parser'))
     for a in soup.select('[data-page]'):
         a['href'] = PATHS[a['data-page']][lang]
     if kind != 'home':   # a fejléc és lábléc belső hivatkozásai a nyelvi főoldalra mutassanak
@@ -358,6 +405,7 @@ def main():
     for old, target in OLD_REDIRECTS.items():
         write(old + '/index.html', redirect_page(target))
     write('404.html', page_404())
+    write('llms.txt', llms_txt())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     print('kész:', 'ÉLES' if LIVE else 'tesztüzem (noindex)', '|', ', '.join(LANGS))
 
