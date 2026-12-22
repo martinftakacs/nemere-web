@@ -27,13 +27,13 @@
   --navy-2: #15244a;
   --gold: #b8955a;
   --gold-2: #d6bd8a;
-  --gold-ink: #7a5c24;   /* arany szöveg világos háttéren (WCAG AA kontraszt) */
+  --gold-ink: #6e521d;   /* arany szöveg világos háttéren (WCAG AA kontraszt) */
   --beige: #f4eee3;
   --sand: #e7dcc8;
   --teal: #1c4f52;
   --teal-2: #2a6a6b;
   --ink: #1a1e29;
-  --muted: #5d6270;
+  --muted: #4f5461;
   --line: rgba(12, 23, 51, .14);
   --serif: 'Brygada 1918', Georgia, 'Times New Roman', serif;
   --sans: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
@@ -80,7 +80,7 @@ h1 em, h2 em { font-style: italic; color: var(--gold-ink); }
 .nav a:hover { border-color: var(--gold-2); }
 .top-right { display: flex; align-items: center; gap: 22px; }
 .lang { display: flex; border: 1px solid rgba(255, 255, 255, .35); }
-.lang a { display: block; color: inherit; text-decoration: none; font: 500 11.5px/1 var(--sans); letter-spacing: .12em; padding: 8px 9px; opacity: .65; }
+.lang a { display: block; color: inherit; text-decoration: none; font: 500 11.5px/1 var(--sans); letter-spacing: .12em; padding: 8px 9px; opacity: .85; }
 .lang a:hover, .lang a:focus-visible { opacity: 1; }
 .lang a[aria-current="page"] { opacity: 1; background: var(--gold); color: var(--navy); }
 .top-call { text-decoration: none; font-size: 14px; letter-spacing: .04em; color: var(--gold-2); white-space: nowrap; }
