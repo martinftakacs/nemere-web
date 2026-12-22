@@ -52,6 +52,12 @@ def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
+def price_range(lang):
+    lo = '{:,}'.format(min(a['priceFrom'] for a in APTS))
+    return {'hu': '%s Ft-tól / éj' % lo.replace(',', ' '), 'en': 'From %s HUF per night' % lo,
+            'de': 'Ab %s HUF pro Nacht' % lo.replace(',', '.')}[lang]
+
+
 def seo_head(lang, kind='home'):
     url = SITE + PATHS[kind][lang]
     title, desc = {'home': ('meta_title', 'meta_desc'), 'apts': ('aptsp_title', 'aptsp_desc'), 'grp': ('grpp_title', 'grpp_desc'),
@@ -65,7 +71,7 @@ def seo_head(lang, kind='home'):
         'telephone': '+36702587981', 'email': 'kenese@nemereapartmans.hu',
         'address': {'@type': 'PostalAddress', 'streetAddress': 'Széchenyi István u. 28.', 'addressLocality': 'Balatonkenese',
                     'postalCode': '8174', 'addressRegion': 'Veszprém', 'addressCountry': 'HU'},
-        'checkinTime': '14:00', 'checkoutTime': '10:00', 'numberOfRooms': 5, 'petsAllowed': True,
+        'checkinTime': '14:00', 'checkoutTime': '10:00', 'numberOfRooms': 5, 'priceRange': price_range(lang), 'petsAllowed': True,
         'currenciesAccepted': 'HUF', 'paymentAccepted': 'Cash, Credit Card, Bank transfer, SZÉP card',
         'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in AMENITIES[lang]],
         'sameAs': SAME_AS,
