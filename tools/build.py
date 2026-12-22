@@ -118,9 +118,9 @@ def photo(a, i, size):
 def apts_main(lang):
     home = LANGS[lang]
     stories = ''.join(
-        '<li><a href="#%s"><span class="story-img"><img src="%s" alt="" width="600" height="400" loading="eager"></span>'
+        '<li><a href="#%s"><span class="story-img"><img src="%s" alt="%s" width="600" height="400" loading="eager"></span>'
         '<span class="story-name">%s</span><span class="story-guests">%s %s</span></a></li>'
-        % (a['id'], photo(a, 0, 's'), a['name'][lang], a['guests'], t(lang, 'guests')) for a in APTS)
+        % (a['id'], photo(a, 0, 's'), a['name'][lang], a['name'][lang], a['guests'], t(lang, 'guests')) for a in APTS)
     out = ['<section class="sub-hero"><div class="wrap">',
            '<nav class="crumbs" aria-label="breadcrumb"><a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span></nav>' % (home, t(lang, 'back_home'), t(lang, 'nav_apts')),
            '<p class="kicker">%s</p><h1>%s</h1><p class="sec-lead">%s %s</p>' % (t(lang, 'apts_kicker'), t(lang, 'apts_title'), t(lang, 'apts_lead'), t(lang, 'aptsp_lead')),
