@@ -361,6 +361,8 @@ def write(rel, content):
 
 
 # A régi (Google Sites) oldal címei, amelyeket a Google még ismer: ezekről az új oldal megfelelő részére irányítunk.
+ADMIN_URL = 'https://script.google.com/macros/s/AKfycbw0feEolEdbBsa6Z7ZRmVH8iijk_2iTCgfQe1MH1vnjOnxM0wnIneteCPhtrYaTlxZjKw/exec'
+
 OLD_REDIRECTS = {
     'apartmanház': '/', 'balatoni-apartmanjaink': '/apartmanok/', 'arak': '/apartmanok/',
     'foglaltsag': '/#foglalas', 'foglalas': '/#foglalas', 'balatonkenese': '/#kenese',
@@ -414,6 +416,10 @@ def main():
     for old, target in OLD_REDIRECTS.items():
         write(old + '/index.html', redirect_page(target))
     write('404.html', page_404())
+    # Rövid cím a belső foglalóhoz: www.nemereapartmans.com/admin -> Apps Script webalkalmazás (Google-bejelentkezés + hozzáférési lista védi)
+    write('admin/index.html', '<!DOCTYPE html>\n<html lang="hu"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">'
+          '<title>Nemere – belső foglaló</title><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s)</script></head>'
+          '<body><p><a href="%s">Belső foglaló megnyitása</a></p></body></html>\n' % (ADMIN_URL, json.dumps(ADMIN_URL), ADMIN_URL))
     write('llms.txt', llms_txt())
     write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     print('kész:', 'ÉLES' if LIVE else 'tesztüzem (noindex)', '|', ', '.join(LANGS))
