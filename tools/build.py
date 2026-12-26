@@ -271,6 +271,7 @@ def llms_txt():
 - Garden: covered terraces with a table for each apartment, table tennis, table football, charcoal grill, two large cauldrons for outdoor cooking, enclosed garden with fairy-tale and animal figures.
 - Families: cot, high chair, toys, enclosed garden. Pets: welcome in selected apartments (dogs and/or cats).
 - Groups: up to 27 people all year; outside the summer season two ground-floor apartments open into one shared room for meals and evenings.
+- Payment: cash, bank card, bank transfer and Hungarian SZÉP card (OTP, MBH, K&H); 20%% deposit by bank transfer, no online payment.
 - Check-in from 14:00, check-out by 10:00. Parking is currently free, on the street or in the courtyard (first come, first served).\n- The jacuzzi and the sauna are currently free of charge for guests.\n- Prices per apartment per night (from, as of %(date)s): %(prices)s. Direct booking on the website or by phone, with no booking-site fees.
 - Guest ratings (as of %(date)s): %(r)s.
 - Nearby: beach, marina, bakery and restaurants within walking distance; Soós Hill lookout, the high loess bank and the Tatar Holes; the Balaton cycle route passes through town. Balatonalmádi, Balatonfüred and Siófok are a short drive away; Budapest is about an hour by car.
@@ -283,7 +284,7 @@ def llms_txt():
 - [English site](%(site)s/en/) · [German site](%(site)s/de/)
 
 ## Magyarul
-Családi üzemeltetésű apartmanház Balatonkenese központjában, a Balaton keleti partján, két utcányira a tótól. Öt apartman, 11 hálószoba, pótágyakkal akár 27 fő. Egész évben nyitva. Jacuzzi és finn szauna a vendégeknek. Jacuzzi és szauna jelenleg díjmentes, a parkolás ingyenes (érkezési sorrendben). Közvetlen foglalás plusz költségek nélkül: +36 70 258 7981, kenese@nemereapartmans.hu. Vendégértékelések (%(date)s): %(rh)s.
+Családi üzemeltetésű apartmanház Balatonkenese központjában, a Balaton keleti partján, két utcányira a tótól. Öt apartman, 11 hálószoba, pótágyakkal akár 27 fő. Egész évben nyitva. Jacuzzi és finn szauna a vendégeknek. Jacuzzi és szauna jelenleg díjmentes, a parkolás ingyenes (érkezési sorrendben). Fizetés: készpénz, bankkártya, átutalás és SZÉP-kártya (OTP, MBH, K&H). Közvetlen foglalás plusz költségek nélkül: +36 70 258 7981, kenese@nemereapartmans.hu. Vendégértékelések (%(date)s): %(rh)s.
 """ % {'site': SITE, 'date': RATINGS_DATE, 'r': r, 'rh': rh, 'prices': prices}
 
 
@@ -298,6 +299,9 @@ def build_page(lang, template, kind='home'):
         for sc in soup.find_all('script', src=True):
             if 'kereso' in sc['src']:
                 sc.decompose()
+    if lang != 'hu':   # a SZÉP-kártyás becsúszó csak a magyar oldalakon
+        for el in soup.select('#szep'):
+            el.decompose()
     for el in soup.select('[data-i18n]'):
         el.string = t(lang, el['data-i18n'])
     for el in soup.select('[data-i18n-alt]'):

@@ -557,3 +557,37 @@ main:focus { outline: none; }
 .ratings-label { width: 100%; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .card:focus-visible, .gallery button:focus-visible { outline-offset: 4px; }
+
+/* ---------------- Fizetési módok + SZÉP-kártya becsúszó ---------------- */
+.pay-line { margin: 26px 0 0; font-size: 15px; color: rgba(255,255,255,.85); }
+.pay-line span:first-child { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-2); margin-right: 6px; }
+.szep {
+  position: fixed; left: 18px; bottom: 18px; z-index: 40; width: 300px; max-width: calc(100vw - 36px);
+  display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 12px;
+  padding: 12px 36px 12px 12px; border-radius: 14px; background: #fff; color: var(--ink);
+  box-shadow: 0 14px 40px rgba(12,23,51,.22), 0 2px 6px rgba(12,23,51,.12);
+  border: 1px solid var(--line); touch-action: pan-y; user-select: none; cursor: grab;
+  transform: translateX(calc(-100% - 40px)) rotate(-4deg); opacity: 0;
+  transition: transform .7s cubic-bezier(.2,.9,.25,1.15), opacity .45s ease;
+}
+.szep.in { transform: none; opacity: 1; }
+.szep.drag { transition: none; cursor: grabbing; }
+.szep.out-r { transform: translateX(calc(100vw + 40px)) rotate(8deg); opacity: 0; transition: transform .45s ease-in, opacity .45s ease-in; }
+.szep.out-l { transform: translateX(calc(-100% - 60px)) rotate(-8deg); opacity: 0; transition: transform .45s ease-in, opacity .45s ease-in; }
+.szep img { width: 112px; height: auto; display: block; transform: rotate(-6deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); pointer-events: none; }
+.szep.in img { animation: szep-float 3.2s ease-in-out .7s 2; }
+.szep p { margin: 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.szep b { display: block; font: 600 15px/1.25 var(--serif); color: var(--navy); margin-bottom: 3px; }
+.szep-x { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.szep-x:hover { background: var(--beige); color: var(--navy); }
+@keyframes szep-float { 0%,100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-4px); } }
+@media (max-width: 560px) {
+  .szep { left: 50%; bottom: 12px; width: 320px; grid-template-columns: 96px 1fr; margin-left: -160px; transform: translateY(140%); }
+  .szep img { width: 96px; }
+  .szep.out-l { transform: translateX(-120vw) rotate(-8deg); }
+  .szep.out-r { transform: translateX(120vw) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .szep, .szep.out-l, .szep.out-r { transform: none; transition: opacity .3s; }
+  .szep.in img { animation: none; }
+}

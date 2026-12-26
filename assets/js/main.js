@@ -244,10 +244,65 @@
     requestAnimationFrame(function () { onScrollHeader(); if (panoScroll) panoScroll(); ticking = false; });
   }, { passive: true });
 
+  /* ---------------- SZÉP-kártya: becsúszik az apartmanoknál, továbbgörgetve vagy elpöccintve kiúszik ---------------- */
+  function initSzep() {
+    var box = document.getElementById('szep');
+    var zones = [].slice.call(document.querySelectorAll('#apartmanok, .apt-full'));
+    if (!box || !zones.length || !('IntersectionObserver' in window)) return;
+    var off = false; try { off = sessionStorage.getItem('nemere_szep_off') === '1'; } catch (e) {}
+    if (off) return;
+    var seen = new Set(), shown = false, hideT = null, scrolled = false;
+    function show() {
+      if (off || shown || !scrolled) return;
+      shown = true; clearTimeout(hideT);
+      box.hidden = false; box.classList.remove('out-l', 'out-r');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('in'); }); });
+    }
+    function hide(cls) {
+      if (!shown) return;
+      shown = false; box.classList.remove('in', 'drag'); box.style.transform = '';
+      if (cls) box.classList.add(cls);
+      clearTimeout(hideT); hideT = setTimeout(function () { if (!shown) box.hidden = true; }, 750);
+    }
+    function dismiss(dir) {
+      off = true; try { sessionStorage.setItem('nemere_szep_off', '1'); } catch (e) {}
+      hide(dir === 'r' ? 'out-r' : 'out-l'); io.disconnect();
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      if (seen.size) show(); else hide();
+    }, { rootMargin: '-30% 0px -30% 0px' });
+    zones.forEach(function (z) { io.observe(z); });
+    window.addEventListener('scroll', function () { if (!scrolled) { scrolled = true; if (seen.size) show(); } }, { passive: true, once: true });
+    box.querySelector('.szep-x').addEventListener('click', function () { dismiss('l'); });
+    // elpöccintés (egér vagy ujj): vízszintes húzás 70 px felett kidobja
+    var x0 = null, y0 = 0, dx = 0;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.szep-x')) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; box.classList.add('drag');
+      try { box.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+      box.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 30) + 'deg)';
+      box.style.opacity = String(Math.max(.2, 1 - Math.abs(dx) / 300));
+    });
+    function end() {
+      if (x0 === null) return;
+      x0 = null; box.style.opacity = '';
+      if (Math.abs(dx) > 70) { box.style.transform = ''; dismiss(dx > 0 ? 'r' : 'l'); }
+      else { box.classList.remove('drag'); box.style.transform = ''; }
+    }
+    box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+  }
+
   /* ---------------- Indítás ---------------- */
   document.getElementById('year').textContent = new Date().getFullYear();
   applyLang(pickLang(), true);
   onScrollHeader();
+  initSzep();
 
   // A Google-ről érkező adatokat (árak, vélemények, foglaltság) csak akkor töltjük be,
   // amikor a látogató a megfelelő rész közelébe görget – addig a böngésző nem kapcsolódik a Google-höz.
