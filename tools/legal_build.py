@@ -186,11 +186,17 @@ page('adatkezeles.html', 'Adatkezelési tájékoztató', f'''
     <tr><td>Ajánlatkérés, kapcsolattartás</td><td>név, telefonszám, e-mail-cím, a kért időpont, létszám, különleges kérések</td><td>szerződés előkészítése – GDPR 6. cikk (1) b)</td><td>ha nem jön létre foglalás: az e-mail-fiókban, az érintett törlési kérelméig</td></tr>
     <tr><td>Foglalás teljesítése</td><td>név, elérhetőség, időpont, létszám (felnőtt/gyermek), apartman, kérések, ár, előleg</td><td>szerződés teljesítése – GDPR 6. cikk (1) b)</td><td>a szerződés teljesítésétől számított 5 év (Ptk. elévülés), a számviteli bizonylatokhoz kapcsolódó adatok esetén 8 év</td></tr>
     <tr><td>Vendégnyilvántartás, kötelező adatszolgáltatás</td><td>a jogszabályban meghatározott személyes adatok, a személyazonosító okmány adatai, amelyeket a szálláshely-kezelő szoftver a Vendéginformációs Zárt Adatbázisba (VIZA) továbbít</td><td>jogi kötelezettség – GDPR 6. cikk (1) c), a turisztikai térségek fejlesztésének állami feladatairól szóló 2016. évi CLVI. törvény és végrehajtási rendeletei</td><td>a jogszabályban meghatározott ideig. Távoli bejelentkezésnél a megküldött személyazonosító okmány képét csak addig őrizzük meg, amíg az adatokat a szálláshely-kezelő szoftverben rögzítjük, és azok a VIZA-ba továbbításra kerülnek; ezt követően – legkésőbb a vendég távozásakor, kérésre korábban – töröljük.</td></tr>
+    <tr><td>Kamerás megfigyelés</td><td>a parkolóról és a bejárati kapuról készült képfelvétel (a látott személyek képmása, a járművek rendszáma)</td><td>az adatkezelő jogos érdeke (vagyonvédelem, a vendégek és járműveik biztonsága) – GDPR 6. cikk (1) f)</td><td>a rendszer a felvételeket kb. 1,5 hónap után automatikusan törli, legfeljebb 2 hónapig őrizzük; ha a felvételt hatósági vagy bírósági eljárásban felhasználják, az eljárás lezárásáig</td></tr>
     <tr><td>Számlázás</td><td>név, cím, (cég esetén) adószám, a számla adatai</td><td>jogi kötelezettség – GDPR 6. cikk (1) c), a számvitelről szóló 2000. évi C. törvény 169. §</td><td>8 év</td></tr>
   </tbody>
 </table>
 
-<h2>3. A weboldal használata</h2>
+<h2>3. Kamerás megfigyelés</h2>
+<p>Vendégeink és járműveik biztonsága, valamint az apartmanház rendeltetésszerű használata érdekében kamerarendszer működik. A kamerák a parkolót figyelik mindkét irányban, valamint a bejárati kaput. A látótér miatt az udvar egy része is látszik a felvételeken, ezt a részt azonban célzottan nem figyeljük. Más területet, így az apartmanok belsejét sem figyeli kamera.</p>
+<p>A felvételeket rögzítjük. A rendszer kb. 1,5 hónap után automatikusan törli őket, így legfeljebb 2 hónapig őrizzük meg a felvételeket. Ez alól csak az a kivétel, ha egy felvételt hatósági vagy bírósági eljárásban, illetve kár bizonyítására felhasználunk; ilyenkor az eljárás lezárásáig őrizzük meg. A felvételekbe csak az adatkezelő erre jogosult képviselője tekinthet bele, és csak akkor, ha erre konkrét ok van (pl. kár, lopás, baleset). A felvételeket harmadik félnek csak hatóság vagy bíróság megkeresésére adjuk át. {T('ellenőrizendő: ki tekinthet bele a felvételekbe, hol tárolódnak (helyi rögzítő vagy felhő), van-e figyelmeztető tábla, elkészült-e az érdekmérlegelési teszt')}</p>
+<p>A megfigyelt területre figyelmeztető tábla hívja fel a figyelmet. Az érintett kérheti, hogy a róla készült felvételt ne töröljük, ha a jogai érvényesítéséhez szüksége van rá, és a jogos érdeken alapuló adatkezelés ellen tiltakozhat.</p>
+
+<h2>4. A weboldal használata</h2>
 <ul>
   <li>A weboldal nem használ nyomkövető, reklám- vagy statisztikai sütiket.</li>
   <li>A kiválasztott nyelvet a böngésző helyi tárhelyén (localStorage) jegyezzük meg; ez személyes adatot nem tartalmaz, és nem kerül továbbításra.</li>
@@ -199,7 +205,7 @@ page('adatkezeles.html', 'Adatkezelési tájékoztató', f'''
   <li>A betűtípusokat a saját tárhelyünkről töltjük be, azok nem a Google Fonts szolgáltatásból érkeznek.</li>
 </ul>
 
-<h2>4. Adatfeldolgozók, címzettek</h2>
+<h2>5. Adatfeldolgozók, címzettek</h2>
 <ul>
   <li>Google Ireland Ltd. (Gordon House, Barrow Street, Dublin 4, Írország) – foglalási naptár és táblázat</li>
   <li>GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) – a weboldal tárhelye</li>
@@ -209,11 +215,11 @@ page('adatkezeles.html', 'Adatkezelési tájékoztató', f'''
 <p>A foglalási portálokon (Booking.com, Szallas.hu) keresztül történt foglalásoknál az adott portál önálló adatkezelőként jár el; erről a portál saját adatkezelési tájékoztatója ad információt.</p>
 <p>Az Egyesült Államokba irányuló adattovábbítás az EU–USA adatvédelmi keretrendszer, illetve általános adatvédelmi kikötések alapján történik. {T('ellenőrizendő')}</p>
 
-<h2>5. Az érintettek jogai</h2>
+<h2>6. Az érintettek jogai</h2>
 <p>Az érintett kérheti a személyes adataihoz való hozzáférést, azok helyesbítését, törlését vagy kezelésének korlátozását, tiltakozhat az adatkezelés ellen, és élhet az adathordozhatósághoz való jogával. Kérelmét az adatkezelő fenti elérhetőségein terjesztheti elő; az adatkezelő legfeljebb egy hónapon belül válaszol.</p>
 <p>Panaszával a Nemzeti Adatvédelmi és Információszabadság Hatósághoz fordulhat (1055 Budapest, Falk Miksa utca 9–11.; postacím: 1363 Budapest, Pf. 9.; <a href="https://www.naih.hu" target="_blank" rel="noopener">www.naih.hu</a>; ugyfelszolgalat@naih.hu), illetve bírósághoz fordulhat.</p>
 
-<h2>6. Adatbiztonság</h2>
+<h2>7. Adatbiztonság</h2>
 <p>Az adatkezelő a személyes adatokhoz való hozzáférést a szükséges személyekre korlátozza, a rendszerekhez kétlépcsős azonosítással védett fiókokon keresztül fér hozzá, és megtesz minden ésszerű technikai és szervezési intézkedést az adatok védelme érdekében.</p>
 ''')
 print('ok')
